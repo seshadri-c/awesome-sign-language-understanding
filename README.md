@@ -2,7 +2,7 @@
 
 A curated, verified list of resources for **sign language recognition, translation and production**: papers, datasets, benchmark numbers, tools and community links.
 
-**Browse it as a searchable page:** open [docs/index.html](docs/index.html) (filter papers by topic, sort datasets, see leaderboards).
+**Browse it as a searchable page: https://seshadri-c.github.io/awesome-sign-language-understanding/** (filter papers by topic, sort datasets, see leaderboards).
 
 *Last updated: 11 December 2026.*
 
@@ -37,6 +37,10 @@ Numbers are taken from the cited papers, or from a later paper that re-implement
 ## Contributing
 
 Open an issue or pull request with the title, authors, venue, a link and one factual sentence. For benchmark rows, include the table of the paper the number comes from. After editing `data/*.json`, run `python3 tools/build.py` and `python3 tools/build_site.py`.
+
+## Licence
+
+[CC0 1.0](LICENSE): public domain dedication. Use it however you like.
 
 ## Citation
 
