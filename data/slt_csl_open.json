@@ -1,0 +1,1450 @@
+{
+ "CSLDaily": [
+  {
+   "method": "Sign Language Transformers (Camgoz et al.)",
+   "variant": "Joint-SLRT, Sign2Text (end-to-end, joint CTC gloss loss) - row 'Joint-SLRT [11]' in SignBT's S2T block",
+   "venue": "CVPR",
+   "year": 2020,
+   "arxiv": "2003.13830",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none (Transformer from scratch)",
+   "extra": "not stated (re-implementation by SignBT)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 37.06,
+    "b1": 37.47,
+    "b2": 24.67,
+    "b3": 16.86,
+    "b4": 11.88
+   },
+   "test": {
+    "rouge": 36.74,
+    "b1": 37.38,
+    "b2": 24.36,
+    "b3": 16.55,
+    "b4": 11.79
+   },
+   "reported_by": "SignBT (Zhou et al., CVPR 2021)"
+  },
+  {
+   "method": "Sign Language Transformers (Camgoz et al.)",
+   "variant": "SL-Transformer, Sign2Gloss2Text (two-stage cascade) - row 'SL-Transf. [11]' in SignBT's S2G2T block",
+   "venue": "CVPR",
+   "year": 2020,
+   "arxiv": "2003.13830",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none (Transformer from scratch)",
+   "extra": "not stated (re-implementation by SignBT)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 44.18,
+    "b1": 46.82,
+    "b2": 32.22,
+    "b3": 22.49,
+    "b4": 15.94
+   },
+   "test": {
+    "rouge": 44.81,
+    "b1": 47.09,
+    "b2": 32.49,
+    "b3": 22.61,
+    "b4": 16.24
+   },
+   "reported_by": "SignBT (Zhou et al., CVPR 2021)"
+  },
+  {
+   "method": "SignBT",
+   "variant": "BN-TIN-Transf.+SignBT, Sign2Text (S2T)",
+   "venue": "CVPR",
+   "year": 2021,
+   "arxiv": "2105.12397",
+   "input": "RGB",
+   "gloss": "yes (BN-TIN sign embedding pretrained with gloss CTC; back-translation goes text->gloss->sign features)",
+   "decoder": "none (Transformer from scratch)",
+   "extra": "ImageNet (CNN init); 566,682 monolingual Chinese sentences (Wikipedia + WebText from CLUE) for back-translation",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 49.49,
+    "b1": 51.46,
+    "b2": 37.23,
+    "b3": 27.51,
+    "b4": 20.8
+   },
+   "test": {
+    "rouge": 49.31,
+    "b1": 51.42,
+    "b2": 37.26,
+    "b3": 27.76,
+    "b4": 21.34
+   },
+   "reported_by": null
+  },
+  {
+   "method": "SignBT",
+   "variant": "BN-TIN-Transf.2+BT, Sign2Gloss2Text (S2G2T)",
+   "venue": "CVPR",
+   "year": 2021,
+   "arxiv": "2105.12397",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none (Transformer from scratch)",
+   "extra": "ImageNet; monolingual Chinese text for back-translation (as above)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 48.38,
+    "b1": 50.97,
+    "b2": 36.16,
+    "b3": 26.26,
+    "b4": 19.53
+   },
+   "test": {
+    "rouge": 48.21,
+    "b1": 50.68,
+    "b2": 36.0,
+    "b3": 26.2,
+    "b4": 19.67
+   },
+   "reported_by": null
+  },
+  {
+   "method": "MMTLB",
+   "variant": "Sign2Text (end-to-end)",
+   "venue": "CVPR",
+   "year": 2022,
+   "arxiv": "2203.04287",
+   "input": "RGB",
+   "gloss": "yes (Sign2Gloss CTC pretraining + joint CTC; Gloss2Text pretraining of mBART)",
+   "decoder": "mBART-large-cc25",
+   "extra": "Kinetics-400 -> WLASL (S3D progressive pretraining); CC25 (mBART)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 53.38,
+    "b1": 53.81,
+    "b2": 40.84,
+    "b3": 31.29,
+    "b4": 24.42
+   },
+   "test": {
+    "rouge": 53.25,
+    "b1": 53.31,
+    "b2": 40.41,
+    "b3": 30.87,
+    "b4": 23.92
+   },
+   "reported_by": null
+  },
+  {
+   "method": "MMTLB",
+   "variant": "Sign2Gloss2Text (two-stage)",
+   "venue": "CVPR",
+   "year": 2022,
+   "arxiv": "2203.04287",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "mBART-large-cc25",
+   "extra": "Kinetics-400 -> WLASL; CC25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 51.35,
+    "b1": 50.89,
+    "b2": 37.96,
+    "b3": 28.53,
+    "b4": 21.88
+   },
+   "test": {
+    "rouge": 51.43,
+    "b1": 50.33,
+    "b2": 37.44,
+    "b3": 28.08,
+    "b4": 21.46
+   },
+   "reported_by": null
+  },
+  {
+   "method": "MMTLB",
+   "variant": "MMTLB-fixed: official checkpoint re-evaluated after fixing full/half-width conversion",
+   "venue": "CVPR",
+   "year": 2022,
+   "arxiv": "2203.04287",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "mBART-large-cc25",
+   "extra": "Kinetics-400 -> WLASL; CC25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 56.1,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 27.53
+   },
+   "test": {
+    "rouge": 55.81,
+    "b1": 56.27,
+    "b2": 43.24,
+    "b3": 34.07,
+    "b4": 27.46
+   },
+   "reported_by": "CV-SLT (Zhao et al., AAAI 2024)"
+  },
+  {
+   "method": "TwoStream-SLT",
+   "variant": "Sign2Text, RGB + keypoint two-stream (full model, 3 translation heads averaged)",
+   "venue": "NeurIPS",
+   "year": 2022,
+   "arxiv": "2211.01367",
+   "input": "RGB+pose (HRNet keypoint heatmaps)",
+   "gloss": "yes (CTC; TwoStream-SLR pretraining)",
+   "decoder": "mBART-large-cc25",
+   "extra": "Kinetics-400 (S3D); HRNet trained on COCO-WholeBody (keypoints); CC25 (mBART)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 55.1,
+    "b1": 55.21,
+    "b2": 42.31,
+    "b3": 32.71,
+    "b4": 25.76
+   },
+   "test": {
+    "rouge": 55.72,
+    "b1": 55.44,
+    "b2": 42.59,
+    "b3": 32.87,
+    "b4": 25.79
+   },
+   "reported_by": null
+  },
+  {
+   "method": "TwoStream-SLT",
+   "variant": "TwoStream-SLT-K* (translation head on the keypoint head of the two-stream model, 3-seed ensemble)",
+   "venue": "NeurIPS",
+   "year": 2022,
+   "arxiv": "2211.01367",
+   "input": "RGB+pose (two-stream encoder; translation from keypoint-head features)",
+   "gloss": "yes",
+   "decoder": "mBART-large-cc25",
+   "extra": "Kinetics-400; COCO-WholeBody (HRNet); CC25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 54.03,
+    "b1": 54.43,
+    "b2": 41.6,
+    "b3": 31.95,
+    "b4": 25.01
+   },
+   "test": {
+    "rouge": 55.07,
+    "b1": 55.34,
+    "b2": 42.36,
+    "b3": 32.58,
+    "b4": 25.42
+   },
+   "reported_by": null
+  },
+  {
+   "method": "TwoStream-SLT",
+   "variant": "2S-SLT* (re-scored without the inconsistent-punctuation bug)",
+   "venue": "NeurIPS",
+   "year": 2022,
+   "arxiv": "2211.01367",
+   "input": "RGB+pose",
+   "gloss": "yes",
+   "decoder": "mBART-large-cc25",
+   "extra": "Kinetics-400; COCO-WholeBody; CC25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 57.81,
+    "b1": 58.24,
+    "b2": null,
+    "b3": null,
+    "b4": 29.18
+   },
+   "test": {
+    "rouge": 58.62,
+    "b1": 58.64,
+    "b2": null,
+    "b3": null,
+    "b4": 29.55
+   },
+   "reported_by": "VAP (Jiao et al., ECCV 2024)"
+  },
+  {
+   "method": "ConSLT",
+   "variant": "Sign2Text (end-to-end), SL-Transformer backbone + token-level contrastive loss",
+   "venue": "ICASSP",
+   "year": 2023,
+   "arxiv": "2204.04916",
+   "input": "RGB (frozen pretrained video features, following SL-Transformers)",
+   "gloss": "encoder pretraining only (frozen pre-trained feature extractor following [Camgoz 2020]; CSL-Daily feature source not stated)",
+   "decoder": "none (3+3-layer Transformer from scratch)",
+   "extra": "none stated",
+   "bleu_tool": "detokenized BLEU with the signjoey metrics.py script (neccam/slt); word-level vocabulary",
+   "dev": {
+    "rouge": 41.46,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 14.8
+   },
+   "test": {
+    "rouge": 40.98,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 14.53
+   },
+   "reported_by": null
+  },
+  {
+   "method": "XmDA",
+   "variant": "Sign Language Transformers + Cross-modality Mix-up + Cross-modality KD",
+   "venue": "Findings of EMNLP",
+   "year": 2023,
+   "arxiv": "2305.11096",
+   "input": "RGB (SMKD visual features)",
+   "gloss": "yes (gloss embeddings for mix-up, CTC gloss aligner, gloss-to-text teachers)",
+   "decoder": "none (Transformer from scratch)",
+   "extra": "none beyond CSL-Daily (SMKD CSLR features; PGen gloss-to-text teachers)",
+   "bleu_tool": "tokenized BLEU (4-gram); tool not named. Also reports ChrF",
+   "dev": {
+    "rouge": 49.36,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 21.69
+   },
+   "test": {
+    "rouge": 49.34,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 21.58
+   },
+   "reported_by": null
+  },
+  {
+   "method": "IP-SLT",
+   "variant": "Iterative prototype refinement on BN-TIN-Transf. features (CSL-Daily)",
+   "venue": "ICCV",
+   "year": 2023,
+   "arxiv": "2308.12191",
+   "input": "RGB (BN-TIN-Transf. CSLR features)",
+   "gloss": "encoder pretraining only (features from gloss-supervised CSLR backbone)",
+   "decoder": "none (Transformer from scratch)",
+   "extra": "none stated",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 44.33,
+    "b1": 45.26,
+    "b2": 31.77,
+    "b3": 22.87,
+    "b4": 16.74
+   },
+   "test": {
+    "rouge": 44.09,
+    "b1": 44.85,
+    "b2": 31.5,
+    "b3": 22.66,
+    "b4": 16.72
+   },
+   "reported_by": null
+  },
+  {
+   "method": "MSKA-SLT",
+   "variant": "Multi-stream keypoint attention + translation network",
+   "venue": "arXiv preprint (no venue found)",
+   "year": 2024,
+   "arxiv": "2405.05672",
+   "input": "pose (HRNet COCO-WholeBody keypoints)",
+   "gloss": "yes (CTC; MSKA-SLR)",
+   "decoder": "mBART-large-cc25",
+   "extra": "COCO-WholeBody (keypoint estimator); CC25 (mBART)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 53.53,
+    "b1": 55.95,
+    "b2": 42.38,
+    "b3": 32.37,
+    "b4": 25.16
+   },
+   "test": {
+    "rouge": 54.04,
+    "b1": 56.37,
+    "b2": 42.8,
+    "b3": 32.78,
+    "b4": 25.52
+   },
+   "reported_by": null
+  },
+  {
+   "method": "GFSLT-VLP",
+   "variant": "Visual-language pretraining + gloss-free SLT",
+   "venue": "ICCV",
+   "year": 2023,
+   "arxiv": "2307.14768",
+   "input": "RGB (ResNet-18)",
+   "gloss": "no",
+   "decoder": "3-layer Transformer decoder (d=1024) pretrained in the VLP stage; the VLP text encoder is initialised from the mBART-cc25 12-layer encoder",
+   "extra": "ImageNet (ResNet-18); CC25 via mBART encoder",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 36.7,
+    "b1": 39.2,
+    "b2": 25.02,
+    "b3": 16.35,
+    "b4": 11.07
+   },
+   "test": {
+    "rouge": 36.44,
+    "b1": 39.37,
+    "b2": 24.93,
+    "b3": 16.26,
+    "b4": 11.0
+   },
+   "reported_by": null
+  },
+  {
+   "method": "CV-SLT",
+   "variant": "Conditional VAE with cross-modal alignment",
+   "venue": "AAAI",
+   "year": 2024,
+   "arxiv": "2312.15645",
+   "input": "RGB",
+   "gloss": "encoder pretraining only (no gloss supervision during SLT training; visual embedding follows MMTLB, whose encoder is Sign2Gloss-pretrained)",
+   "decoder": "mBART (pretrained encoder-decoder, MMTLB configuration)",
+   "extra": "as MMTLB (S3D visual embedding; mBART-cc25)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 56.36,
+    "b1": 58.05,
+    "b2": 44.73,
+    "b3": 35.14,
+    "b4": 28.24
+   },
+   "test": {
+    "rouge": 57.06,
+    "b1": 58.29,
+    "b2": 45.15,
+    "b3": 35.77,
+    "b4": 28.94
+   },
+   "reported_by": null
+  },
+  {
+   "method": "Sign2GPT",
+   "variant": "Sign2GPT (w/ pseudo-gloss pretraining)",
+   "venue": "ICLR",
+   "year": 2024,
+   "arxiv": "2405.04164",
+   "input": "RGB (DINOv2 ViT-S/14 with adapters)",
+   "gloss": "no (pseudo-glosses extracted from text with spaCy)",
+   "decoder": "XGLM-1.7B (LoRA)",
+   "extra": "DINOv2 self-supervised weights; XGLM pretraining; fastText embeddings",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 42.36,
+    "b1": 41.75,
+    "b2": 28.73,
+    "b3": 20.6,
+    "b4": 15.4
+   },
+   "reported_by": null
+  },
+  {
+   "method": "FLa-LLM",
+   "variant": "Factorized learning + mBART fine-tuning",
+   "venue": "LREC-COLING",
+   "year": 2024,
+   "arxiv": "2403.12556",
+   "input": "RGB (ResNet-18)",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25 (680M, trimmed)",
+   "extra": "ImageNet (ResNet-18); CC25 (mBART)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 37.25,
+    "b1": 37.13,
+    "b2": 25.12,
+    "b3": 18.38,
+    "b4": 14.2
+   },
+   "reported_by": null
+  },
+  {
+   "method": "SignLLM (Gong et al.)",
+   "variant": "VQ-Sign + codebook reconstruction + frozen LLM",
+   "venue": "CVPR",
+   "year": 2024,
+   "arxiv": "2404.00925",
+   "input": "RGB (ResNet-18 + Conv3D)",
+   "gloss": "no",
+   "decoder": "LLaMA-7B (frozen)",
+   "extra": "ImageNet (ResNet-18)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 39.18,
+    "b1": 42.45,
+    "b2": 26.88,
+    "b3": 17.9,
+    "b4": 12.23
+   },
+   "test": {
+    "rouge": 39.91,
+    "b1": 39.55,
+    "b2": 28.13,
+    "b3": 20.07,
+    "b4": 15.75
+   },
+   "reported_by": null
+  },
+  {
+   "method": "SignCL",
+   "variant": "GFSLT-VLP + SignCL in pretraining and finetuning ('Two States')",
+   "venue": "NeurIPS",
+   "year": 2024,
+   "arxiv": "2405.14312",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "none (GFSLT-VLP network: 3-layer Transformer decoder pre-trained in the VLP stage)",
+   "extra": "as GFSLT-VLP",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 48.92,
+    "b1": 47.47,
+    "b2": 32.53,
+    "b3": 22.62,
+    "b4": 16.16
+   },
+   "reported_by": null
+  },
+  {
+   "method": "VAP",
+   "variant": "Visual alignment pre-training (as published)",
+   "venue": "ECCV",
+   "year": 2024,
+   "arxiv": null,
+   "input": "pose (skeleton; CoSign-1s encoder)",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "extra": "CC25 (mBART)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 48.72,
+    "b1": 50.41,
+    "b2": null,
+    "b3": null,
+    "b4": 21.16
+   },
+   "test": {
+    "rouge": 48.56,
+    "b1": 49.99,
+    "b2": null,
+    "b3": null,
+    "b4": 20.85
+   },
+   "reported_by": null
+  },
+  {
+   "method": "VAP",
+   "variant": "VAP* (without the inconsistent-punctuation bug)",
+   "venue": "ECCV",
+   "year": 2024,
+   "arxiv": null,
+   "input": "pose (skeleton; CoSign-1s encoder)",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "extra": "CC25 (mBART)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 51.19,
+    "b1": 53.31,
+    "b2": null,
+    "b3": null,
+    "b4": 23.84
+   },
+   "test": {
+    "rouge": 51.09,
+    "b1": 52.98,
+    "b2": null,
+    "b3": null,
+    "b4": 23.65
+   },
+   "reported_by": null
+  },
+  {
+   "method": "C2RL",
+   "variant": "Implicit content + explicit context learning, MBart fine-tuning",
+   "venue": "arXiv preprint (IEEE-journal template; publication not confirmed)",
+   "year": 2024,
+   "arxiv": "2408.09949",
+   "input": "RGB (ResNet-18)",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "extra": "ImageNet (ResNet-18); CC25 (mBART)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 48.21,
+    "b1": 49.32,
+    "b2": 36.28,
+    "b3": 27.54,
+    "b4": 21.61
+   },
+   "reported_by": null
+  },
+  {
+   "method": "SpaMo",
+   "variant": "Frozen spatial (CLIP) + motion (VideoMAE) features into LLM",
+   "venue": "NAACL",
+   "year": 2025,
+   "arxiv": "2408.10593",
+   "input": "RGB (frozen CLIP ViT-L/14 + VideoMAE-L/16)",
+   "gloss": "no",
+   "decoder": "mT0-XL with LoRA (CSL-Daily; 3.5B total params per SpaMo Table 4)",
+   "extra": "general-domain CLIP / VideoMAE / mT0 weights only (no sign-language pretraining)",
+   "bleu_tool": "SacreBLEU 2.2.1 (nrefs:1|case:mixed|eff:no|tok:13a/zh|smooth:exp)",
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 47.46,
+    "b1": 48.9,
+    "b2": 36.9,
+    "b3": 26.78,
+    "b4": 20.55
+   },
+   "reported_by": null
+  },
+  {
+   "method": "Uni-Sign",
+   "variant": "pose only",
+   "venue": "ICLR",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "input": "pose (RTMPose-x, 69 of 133 keypoints)",
+   "gloss": "no",
+   "decoder": "mT5-Base (582M)",
+   "extra": "CSL-News (1,985 h Chinese sign news videos, introduced in the paper)",
+   "bleu_tool": "SacreBLEU",
+   "dev": {
+    "rouge": 54.34,
+    "b1": 53.24,
+    "b2": null,
+    "b3": null,
+    "b4": 25.27
+   },
+   "test": {
+    "rouge": 54.92,
+    "b1": 53.86,
+    "b2": null,
+    "b3": null,
+    "b4": 25.61
+   },
+   "reported_by": null
+  },
+  {
+   "method": "Uni-Sign",
+   "variant": "pose + RGB",
+   "venue": "ICLR",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "input": "RGB+pose (RTMPose-x keypoints + hand crops, EfficientNet-B0)",
+   "gloss": "no",
+   "decoder": "mT5-Base (582M)",
+   "extra": "CSL-News (1,985 h); ImageNet (EfficientNet-B0)",
+   "bleu_tool": "SacreBLEU",
+   "dev": {
+    "rouge": 56.03,
+    "b1": 55.3,
+    "b2": null,
+    "b3": null,
+    "b4": 26.25
+   },
+   "test": {
+    "rouge": 56.51,
+    "b1": 55.08,
+    "b2": null,
+    "b3": null,
+    "b4": 26.36
+   },
+   "reported_by": null
+  },
+  {
+   "method": "MMSLT",
+   "variant": "MLLM-generated sign descriptions + multimodal-language pretraining",
+   "venue": "ICCV",
+   "year": 2025,
+   "arxiv": "2411.16789",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "mBART (12-layer decoder)",
+   "extra": "LLaVA-OneVision-7B used offline to generate sign-language descriptions; mBART pretraining",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 48.53,
+    "b1": 50.05,
+    "b2": 36.39,
+    "b3": 26.91,
+    "b4": 20.51
+   },
+   "test": {
+    "rouge": 48.92,
+    "b1": 49.87,
+    "b2": 36.37,
+    "b3": 27.29,
+    "b4": 21.11
+   },
+   "reported_by": null
+  },
+  {
+   "method": "LLaVA-SLT",
+   "variant": "trained on CSL-Daily only ('ours')",
+   "venue": "arXiv preprint (no venue found)",
+   "year": 2024,
+   "arxiv": "2412.16524",
+   "input": "RGB (DINOv2 ViT-B/14, 336 px)",
+   "gloss": "no video gloss; LLM continued pretraining includes ~20k gloss-text pairs (CSL-Corpus)",
+   "decoder": "Qwen-2.5-14B-Instruct",
+   "extra": "CSL-Corpus text (gloss-text pairs, web pages, books) for LLM continued pretraining; DINOv2 weights",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 51.26,
+    "b1": 52.15,
+    "b2": 36.24,
+    "b3": 26.47,
+    "b4": 20.42
+   },
+   "reported_by": null
+  },
+  {
+   "method": "LLaVA-SLT",
+   "variant": "w/ extra data (CSL-400h)",
+   "venue": "arXiv preprint (no venue found)",
+   "year": 2024,
+   "arxiv": "2412.16524",
+   "input": "RGB (DINOv2 ViT-B/14, 336 px)",
+   "gloss": "no video gloss; LLM continued pretraining includes gloss-text pairs",
+   "decoder": "Qwen-2.5-14B-Instruct",
+   "extra": "CSL-400h annotation-free sign videos + CSL-Corpus text",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 56.21,
+    "b1": 56.38,
+    "b2": 42.76,
+    "b3": 32.43,
+    "b4": 25.23
+   },
+   "reported_by": null
+  },
+  {
+   "method": "SignDPO",
+   "variant": "multi-level DPO on a pretrained skeleton SLT model",
+   "venue": "ACM MM (per survey brief; not stated in arXiv v1)",
+   "year": 2026,
+   "arxiv": "2604.18034",
+   "input": "pose (skeleton; part-specific ST-GCN)",
+   "gloss": "no",
+   "decoder": "mT5-base",
+   "extra": "CSL-News pretraining (follows Sigma, Pu et al.); GPT-4.1-nano fine-tuned to make language-level perturbations",
+   "bleu_tool": "not stated for evaluation (SacreBLEU 13a is used only inside the preference score)",
+   "dev": {
+    "rouge": 58.62,
+    "b1": 57.87,
+    "b2": 47.14,
+    "b3": 35.72,
+    "b4": 28.95
+   },
+   "test": {
+    "rouge": 58.55,
+    "b1": 57.43,
+    "b2": 44.24,
+    "b3": 35.06,
+    "b4": 28.36
+   },
+   "reported_by": null
+  },
+  {
+   "method": "Geo-Sign",
+   "variant": "Hyperbolic Token: Uni-Sign pose model + hyperbolic contrastive regularisation (token-level pose-text alignment in a learnable-curvature Poincare ball); pose only",
+   "venue": "NeurIPS",
+   "year": 2025,
+   "arxiv": "2506.00129",
+   "input": "pose (RTMPose-X keypoints from the Uni-Sign framework; four part-specific ST-GCNs)",
+   "gloss": "no",
+   "decoder": "mT5-Base (582.4M)",
+   "extra": "CSL-News (1,985 h): inherits Uni-Sign's pre-trained ST-GCN weights (trained on skeletal features of CSL-News for CSL, Sec. 4.1); Uni-Sign's RGB encoder removed; 40 epochs of fine-tuning on CSL-Daily",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 57.27,
+    "b1": 55.57,
+    "b2": null,
+    "b3": null,
+    "b4": 27.05
+   },
+   "test": {
+    "rouge": 57.95,
+    "b1": 55.89,
+    "b2": null,
+    "b3": null,
+    "b4": 27.42
+   },
+   "reported_by": null
+  },
+  {
+   "method": "SignDINO",
+   "variant": "Sign-aware DINO pretraining of a DINOv3-Base (LoRA) SL tokenizer on CSL-Daily training videos, then mBART translation fine-tuning (Table 9)",
+   "venue": "CVPR",
+   "year": 2026,
+   "arxiv": null,
+   "input": "RGB (global frames only; DINOv3-Base ViT with LoRA)",
+   "gloss": "no (backbone pretrained without gloss or text; text only in translation fine-tuning)",
+   "decoder": "mBART (initialisation not stated; see notes)",
+   "extra": "none (no sign-language data beyond the official training set); DINOv3-B initialised from LVD-1689M images",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 52.36,
+    "b1": 53.64,
+    "b2": 38.65,
+    "b3": 30.49,
+    "b4": 25.62
+   },
+   "test": {
+    "rouge": 52.75,
+    "b1": 52.13,
+    "b2": 39.64,
+    "b3": 33.73,
+    "b4": 25.46
+   },
+   "reported_by": null
+  }
+ ],
+ "OpenDomain": [
+  {
+   "method": "OpenASL baseline (Shi et al.)",
+   "variant": "multi-cue: global I3D + mouthing + handshape, spotted-sign pretraining",
+   "venue": "EMNLP",
+   "year": 2022,
+   "arxiv": "2205.12870",
+   "input": "RGB (global video + hand and mouth ROI features)",
+   "gloss": "no",
+   "decoder": "none (Transformer from scratch)",
+   "extra": "Kinetics-400 -> WLASL + spotted signs (I3D); fingerspelling recogniser trained on ChicagoFSWild/FSWild+; AV-HuBERT lip-reading model",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": null,
+    "bleurt": null,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": 6.72
+   }
+  },
+  {
+   "method": "GloFE",
+   "variant": "GloFE-VN (verb + noun anchors)",
+   "venue": "ACL",
+   "year": 2023,
+   "arxiv": "2305.12876",
+   "input": "pose (MMPose keypoints, CTR-GCN)",
+   "gloss": "no",
+   "decoder": "none (Transformer from scratch)",
+   "extra": "WLASL (backbone ISLR pretraining); GloVe embeddings",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 2.24,
+    "bleurt": 31.65,
+    "rouge": 12.61
+   },
+   "OpenASL": {
+    "b4": 7.06
+   }
+  },
+  {
+   "method": "YouTube-ASL baseline (Uthus et al.)",
+   "variant": "pretrained T5, YT-ASL -> H2S fine-tune (headline)",
+   "venue": "NeurIPS (Datasets & Benchmarks)",
+   "year": 2023,
+   "arxiv": "2306.15162",
+   "input": "pose (MediaPipe Holistic landmarks)",
+   "gloss": "no",
+   "decoder": "T5.1.1-Base (pretrained checkpoint)",
+   "extra": "YouTube-ASL (~984 h)",
+   "bleu_tool": "SacreBLEU v2 (default options); BLEURT-20",
+   "How2Sign": {
+    "b4": 12.39,
+    "bleurt": 46.63,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "YouTube-ASL baseline (Uthus et al.)",
+   "variant": "pretrained T5, YT-ASL + H2S mixed",
+   "venue": "NeurIPS (Datasets & Benchmarks)",
+   "year": 2023,
+   "arxiv": "2306.15162",
+   "input": "pose (MediaPipe Holistic landmarks)",
+   "gloss": "no",
+   "decoder": "T5.1.1-Base (pretrained checkpoint)",
+   "extra": "YouTube-ASL (~984 h)",
+   "bleu_tool": "SacreBLEU v2 (default options); BLEURT-20",
+   "How2Sign": {
+    "b4": 11.89,
+    "bleurt": 44.78,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "YouTube-ASL baseline (Uthus et al.)",
+   "variant": "pretrained T5, YT-ASL only (zero-shot on How2Sign)",
+   "venue": "NeurIPS (Datasets & Benchmarks)",
+   "year": 2023,
+   "arxiv": "2306.15162",
+   "input": "pose (MediaPipe Holistic landmarks)",
+   "gloss": "no",
+   "decoder": "T5.1.1-Base (pretrained checkpoint)",
+   "extra": "YouTube-ASL (~984 h)",
+   "bleu_tool": "SacreBLEU v2 (default options); BLEURT-20",
+   "How2Sign": {
+    "b4": 3.95,
+    "bleurt": 34.98,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "YouTube-ASL baseline (Uthus et al.)",
+   "variant": "pretrained T5, How2Sign only (no YouTube-ASL)",
+   "venue": "NeurIPS (Datasets & Benchmarks)",
+   "year": 2023,
+   "arxiv": "2306.15162",
+   "input": "pose (MediaPipe Holistic landmarks)",
+   "gloss": "no",
+   "decoder": "T5.1.1-Base (pretrained checkpoint)",
+   "extra": "none (T5 text pretraining only)",
+   "bleu_tool": "SacreBLEU v2 (default options); BLEURT-20",
+   "How2Sign": {
+    "b4": 1.22,
+    "bleurt": 29.98,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "YouTube-ASL baseline (Uthus et al.)",
+   "variant": "T5 from scratch, How2Sign only",
+   "venue": "NeurIPS (Datasets & Benchmarks)",
+   "year": 2023,
+   "arxiv": "2306.15162",
+   "input": "pose (MediaPipe Holistic landmarks)",
+   "gloss": "no",
+   "decoder": "none (T5.1.1-Base architecture, random init)",
+   "extra": "none",
+   "bleu_tool": "SacreBLEU v2 (default options); BLEURT-20",
+   "How2Sign": {
+    "b4": 0.86,
+    "bleurt": 30.65,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "YouTube-ASL baseline (Uthus et al.)",
+   "variant": "T5 from scratch, YT-ASL -> H2S",
+   "venue": "NeurIPS (Datasets & Benchmarks)",
+   "year": 2023,
+   "arxiv": "2306.15162",
+   "input": "pose (MediaPipe Holistic landmarks)",
+   "gloss": "no",
+   "decoder": "none (T5.1.1-Base architecture, random init)",
+   "extra": "YouTube-ASL (~984 h)",
+   "bleu_tool": "SacreBLEU v2 (default options); BLEURT-20",
+   "How2Sign": {
+    "b4": 6.26,
+    "bleurt": 39.4,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SSVP-SLT",
+   "variant": "SSVP-SLT-LSP (MAE 600 + language-supervised 200 epochs on YT+H2S), fine-tuned YT+H2S",
+   "venue": "ACL",
+   "year": 2024,
+   "arxiv": "2402.09611",
+   "input": "RGB (SignHiera; faces blurred)",
+   "gloss": "no",
+   "decoder": "T5-v1.1-Base",
+   "extra": "YouTube-ASL (MAE + CLIP-style pretraining and fine-tuning)",
+   "bleu_tool": "SacreBLEU; BLEURT-20",
+   "How2Sign": {
+    "b4": 15.5,
+    "bleurt": 49.6,
+    "rouge": 38.4
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SSVP-SLT",
+   "variant": "SSVP-SLT (MAE 800 epochs on YT), YT -> H2S",
+   "venue": "ACL",
+   "year": 2024,
+   "arxiv": "2402.09611",
+   "input": "RGB (SignHiera; faces blurred)",
+   "gloss": "no",
+   "decoder": "T5-v1.1-Base",
+   "extra": "YouTube-ASL",
+   "bleu_tool": "SacreBLEU; BLEURT-20",
+   "How2Sign": {
+    "b4": 14.7,
+    "bleurt": 49.3,
+    "rouge": 37.8
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SSVP-SLT",
+   "variant": "SSVP-SLT (MAE 800 epochs on H2S only), fine-tuned H2S",
+   "venue": "ACL",
+   "year": 2024,
+   "arxiv": "2402.09611",
+   "input": "RGB (SignHiera; faces blurred)",
+   "gloss": "no",
+   "decoder": "none (~10M-parameter Transformer from scratch)",
+   "extra": "none",
+   "bleu_tool": "SacreBLEU; BLEURT-20",
+   "How2Sign": {
+    "b4": 7.0,
+    "bleurt": 39.3,
+    "rouge": 25.7
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "Uni-Sign",
+   "variant": "pose only",
+   "venue": "ICLR",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "input": "pose (RTMPose-x keypoints)",
+   "gloss": "no",
+   "decoder": "mT5-Base (582M)",
+   "extra": "YouTube-ASL (ASL pretraining)",
+   "bleu_tool": "SacreBLEU; BLEURT-20",
+   "How2Sign": {
+    "b4": 14.5,
+    "bleurt": 48.6,
+    "rouge": 34.3
+   },
+   "OpenASL": {
+    "b4": 22.67
+   }
+  },
+  {
+   "method": "Uni-Sign",
+   "variant": "pose + RGB",
+   "venue": "ICLR",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "input": "RGB+pose",
+   "gloss": "no",
+   "decoder": "mT5-Base (582M)",
+   "extra": "YouTube-ASL (ASL pretraining); ImageNet (EfficientNet-B0)",
+   "bleu_tool": "SacreBLEU; BLEURT-20",
+   "How2Sign": {
+    "b4": 14.9,
+    "bleurt": 49.4,
+    "rouge": 36.0
+   },
+   "OpenASL": {
+    "b4": 23.14
+   }
+  },
+  {
+   "method": "SpaMo",
+   "variant": "Flan-T5-XL decoder",
+   "venue": "NAACL",
+   "year": 2025,
+   "arxiv": "2408.10593",
+   "input": "RGB (frozen CLIP ViT-L/14 + VideoMAE-L/16)",
+   "gloss": "no",
+   "decoder": "Flan-T5-XL with LoRA (3B total params per SpaMo Table 4)",
+   "extra": "none beyond general-domain CLIP/VideoMAE/Flan-T5 weights",
+   "bleu_tool": "SacreBLEU 2.2.1 (tok:13a); BLEURT-20",
+   "How2Sign": {
+    "b4": 10.11,
+    "bleurt": 42.23,
+    "rouge": 30.56
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SignDPO",
+   "variant": "multi-level DPO, skeleton input",
+   "venue": "ACM MM (per survey brief; not stated in arXiv v1)",
+   "year": 2026,
+   "arxiv": "2604.18034",
+   "input": "pose (skeleton; ST-GCN)",
+   "gloss": "no",
+   "decoder": "mT5-base",
+   "extra": "YouTube-ASL pretraining (follows Sigma); GPT-4.1-nano perturbation model",
+   "bleu_tool": "not stated for evaluation",
+   "How2Sign": {
+    "b4": 15.58,
+    "bleurt": null,
+    "rouge": 38.14
+   },
+   "OpenASL": {
+    "b4": 24.35
+   }
+  },
+  {
+   "method": "SignBind-LLM",
+   "variant": "Flan-T5-XL (3.0B) decoder ('Ours_xl')",
+   "venue": "ECCV (per survey brief; LNCS-format arXiv v4)",
+   "year": 2026,
+   "arxiv": "2509.00030",
+   "input": "RGB (DINOv2-Base full frame + masked-ViT lip-reading on face crops)",
+   "gloss": "no human gloss (GPT-4o pseudo-glosses + CTC experts)",
+   "decoder": "Flan-T5-XL (3.0B)",
+   "extra": "YouTube-ASL (pretraining); ChicagoFSWild+ (fingerspelling head)",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 23.1,
+    "bleurt": null,
+    "rouge": 42.7
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SignBind-LLM",
+   "variant": "Flan-T5-Large (780M) decoder",
+   "venue": "ECCV (per survey brief)",
+   "year": 2026,
+   "arxiv": "2509.00030",
+   "input": "RGB",
+   "gloss": "no human gloss",
+   "decoder": "Flan-T5-Large (780M)",
+   "extra": "YouTube-ASL; ChicagoFSWild+",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 18.6,
+    "bleurt": null,
+    "rouge": 36.9
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SignBind-LLM",
+   "variant": "Flan-T5-Base (250M) decoder",
+   "venue": "ECCV (per survey brief)",
+   "year": 2026,
+   "arxiv": "2509.00030",
+   "input": "RGB",
+   "gloss": "no human gloss",
+   "decoder": "Flan-T5-Base (250M)",
+   "extra": "YouTube-ASL; ChicagoFSWild+",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 16.5,
+    "bleurt": null,
+    "rouge": 31.5
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SignBind-LLM",
+   "variant": "How2Sign only (no YouTube-ASL)",
+   "venue": "ECCV (per survey brief)",
+   "year": 2026,
+   "arxiv": "2509.00030",
+   "input": "RGB",
+   "gloss": "no human gloss",
+   "decoder": "Flan-T5-XL (3.0B)",
+   "extra": "ChicagoFSWild+ (fingerspelling); no YouTube-ASL",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 13.7,
+    "bleurt": null,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "LLaVA-SLT",
+   "variant": "-",
+   "venue": "arXiv preprint (no venue found)",
+   "year": 2024,
+   "arxiv": "2412.16524",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "Qwen-2.5-14B-Instruct",
+   "extra": "CSL-Corpus / CSL-400h (Chinese only)",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": null,
+    "bleurt": null,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "VAP",
+   "variant": "skeleton + mBART, no extra data",
+   "venue": "ECCV",
+   "year": 2024,
+   "arxiv": null,
+   "input": "pose (skeleton; CoSign-1s encoder)",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "extra": "CC25 (mBART) only; no extra sign data",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 12.87,
+    "bleurt": null,
+    "rouge": 27.77
+   },
+   "OpenASL": {
+    "b4": 21.23
+   }
+  },
+  {
+   "method": "FLa-LLM",
+   "variant": "factorized learning + mBART",
+   "venue": "LREC-COLING",
+   "year": 2024,
+   "arxiv": "2403.12556",
+   "input": "RGB (ResNet-18)",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "extra": "ImageNet; CC25",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 9.66,
+    "bleurt": null,
+    "rouge": 27.81
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "Scaling SLT (Zhang, Tanzer, Firat)",
+   "variant": "model (8): ByT5-XL, YT-Full + augmented SLT + MT pretraining, fine-tuned on How2Sign",
+   "venue": "NeurIPS",
+   "year": 2024,
+   "arxiv": "2407.11855",
+   "input": "pose (MediaPipe Holistic landmarks)",
+   "gloss": "no",
+   "decoder": "ByT5-XL",
+   "extra": "YT-Full (~6,600 h noisy multilingual YouTube sign videos, superset of YouTube-SL-25) + captions machine-translated with MADLAD-MT-3B + MADLAD-400 parallel text",
+   "bleu_tool": "detokenized BLEU (tool not named); BLEURT",
+   "How2Sign": {
+    "b4": 21.06,
+    "bleurt": 55.69,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SignMusketeers",
+   "variant": "YT -> H2S (self-supervised DINOv2 face/hand streams + pose)",
+   "venue": "Findings of ACL",
+   "year": 2025,
+   "arxiv": "2406.06907",
+   "input": "RGB+pose (face and hand crops via DINOv2, MediaPipe body pose)",
+   "gloss": "no",
+   "decoder": "T5.1.1-Base",
+   "extra": "YouTube-ASL (1.2% of frames for SSL pretraining; full for supervised pretraining)",
+   "bleu_tool": "sacrebleu 1.4.1 (BLEU+c.mixed+#.1+s.exp+tok.13a)",
+   "How2Sign": {
+    "b4": 14.3,
+    "bleurt": null,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "YouTube-SL-25 baseline (Tanzer & Zhang)",
+   "variant": "T5-v1.1-Small pretrained on YouTube-SL-25 (Full), fine-tuned on How2Sign",
+   "venue": "ICLR",
+   "year": 2025,
+   "arxiv": "2407.11144",
+   "input": "pose (MediaPipe Holistic landmarks)",
+   "gloss": "no",
+   "decoder": "T5-v1.1-Small",
+   "extra": "YouTube-SL-25 (>3,000 h, 25+ sign languages)",
+   "bleu_tool": "sacreBLEU with intl tokenizer (stated in the ICLR camera-ready, appendix B); BLEURT",
+   "How2Sign": {
+    "b4": 15.4,
+    "bleurt": 47.9,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "C2RL",
+   "venue": "IEEE TCSVT (vol. 35)",
+   "year": 2025,
+   "arxiv": "2408.09949",
+   "input": "RGB (ResNet-18)",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "extra": "ImageNet (ResNet-18); CC25 (mBART); no extra sign video",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 9.37,
+    "bleurt": null,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": 13.21
+   },
+   "variant": "Implicit content + explicit context learning, mBART fine-tuning"
+  },
+  {
+   "method": "Geo-Sign",
+   "variant": "Geo-Sign (Token), pose only, on the Uni-Sign framework",
+   "venue": "NeurIPS",
+   "year": 2025,
+   "arxiv": "2506.00129",
+   "input": "pose (RTMPose-X keypoints; four part-specific ST-GCNs)",
+   "gloss": "no",
+   "decoder": "mT5-Base (582.4M)",
+   "extra": "YouTube-ASL: inherits Uni-Sign's pre-trained ST-GCN weights (trained on skeletal features of YTASL for ASL, Sec. 4.1)",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 15.1,
+    "bleurt": null,
+    "rouge": 35.4
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  },
+  {
+   "method": "SignDINO",
+   "variant": "Sign-aware DINO pretraining on the target dataset's own training videos (DINOv3-Base, LoRA) + mBART fine-tuning",
+   "venue": "CVPR",
+   "year": 2026,
+   "arxiv": null,
+   "input": "RGB (global frames only; How2Sign frontal view)",
+   "gloss": "no",
+   "decoder": "mBART (initialisation not stated; see the CSL-Daily entry)",
+   "extra": "none (no sign-language data beyond the official training sets); DINOv3-B initialised from LVD-1689M images",
+   "bleu_tool": null,
+   "How2Sign": {
+    "b4": 15.47,
+    "bleurt": null,
+    "rouge": 36.14
+   },
+   "OpenASL": {
+    "b4": 17.46
+   }
+  },
+  {
+   "method": "SignMusketeers",
+   "variant": "H2S schedule: supervised training on How2Sign only (DINOv2 face/hand streams self-supervised on 1M face + 1M hand crops from YouTube-ASL)",
+   "venue": "Findings of ACL",
+   "year": 2025,
+   "arxiv": "2406.06907",
+   "input": "RGB+pose (face and hand crops via DINOv2, MediaPipe body pose)",
+   "gloss": "no",
+   "decoder": "T5.1.1-Base",
+   "extra": "YouTube-ASL face and hand crops for the self-supervised DINOv2 stage only (1.2% of its frames); no YouTube-ASL text in supervised training",
+   "bleu_tool": "sacrebleu 1.4.1 (BLEU+c.mixed+#.1+s.exp+tok.13a)",
+   "How2Sign": {
+    "b4": 2.4,
+    "bleurt": null,
+    "rouge": null
+   },
+   "OpenASL": {
+    "b4": null
+   }
+  }
+ ]
+}

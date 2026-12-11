@@ -1,0 +1,981 @@
+{
+ "WLASL": [
+  {
+   "method": "OpenHands (SL-GCN)",
+   "variant": "SL-GCN trained from scratch on WLASL2000 poses (MediaPipe Holistic, 27 2D keypoints); best of ~3 runs; no pretraining",
+   "venue": "ACL 2022 (long)",
+   "year": 2022,
+   "arxiv": "2110.05877",
+   "modality": "pose",
+   "extra_data": "none (the separate SL-DPC variant is pretrained on ~1,129 h of Indian SL YouTube pose data, see notes)",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 30.6,
+    "pc": null
+   }
+  },
+  {
+   "method": "PSLR / GCN-BERT (Tunga et al.)",
+   "variant": "GCN-BERT, pose only (OpenPose: 13 upper-body + 2x21 hand keypoints)",
+   "venue": "WACV 2021 Workshops (WACVW, HBU)",
+   "year": 2021,
+   "arxiv": "2012.00781",
+   "modality": "pose",
+   "extra_data": "none",
+   "WLASL100": {
+    "pi": 60.15,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": 42.18,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": null,
+    "pc": null
+   }
+  },
+  {
+   "method": "I3D (WLASL baseline, Li et al.)",
+   "variant": "I3D, RGB, fine-tuned separately on each subset",
+   "venue": "WACV 2020",
+   "year": 2020,
+   "arxiv": "1910.11006",
+   "modality": "RGB",
+   "extra_data": "none (ImageNet + Kinetics pretrained I3D weights)",
+   "WLASL100": {
+    "pi": 65.89,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": 56.14,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": 47.33,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 32.48,
+    "pc": null
+   }
+  },
+  {
+   "method": "Pose-TGCN (WLASL baseline, Li et al.)",
+   "variant": "Pose-TGCN on OpenPose 2D keypoints (13 upper-body + 2x21 hand joints)",
+   "venue": "WACV 2020",
+   "year": 2020,
+   "arxiv": "1910.11006",
+   "modality": "pose",
+   "extra_data": "none",
+   "WLASL100": {
+    "pi": 55.43,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": 38.32,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": 34.86,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 23.65,
+    "pc": null
+   }
+  },
+  {
+   "method": "ST-GCN (pose baseline reported by HMA and SignBERT)",
+   "variant": "ST-GCN (Yan et al., AAAI 2018) trained by Hu et al. as the pose baseline on full-body 2D keypoints",
+   "venue": "Numbers from SignBERT (ICCV 2021; WLASL100/300/2000) and HMA (AAAI 2021; WLASL2000 only). ST-GCN method: AAAI 2018 (arXiv 1801.07455)",
+   "year": 2021,
+   "arxiv": "2110.05382",
+   "modality": "pose",
+   "extra_data": "none",
+   "WLASL100": {
+    "pi": 50.78,
+    "pc": 51.62
+   },
+   "WLASL300": {
+    "pi": 44.46,
+    "pc": 45.29
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 34.4,
+    "pc": 32.53
+   }
+  },
+  {
+   "method": "ST-GCN (OpenHands implementation)",
+   "variant": "ST-GCN on MediaPipe Holistic 27 2D keypoints, trained from scratch",
+   "venue": "ACL 2022 (long)",
+   "year": 2022,
+   "arxiv": "2110.05877",
+   "modality": "pose",
+   "extra_data": "none",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 21.4,
+    "pc": null
+   }
+  },
+  {
+   "method": "Fusion-3 (Hosain et al.)",
+   "variant": "Fusion-3 = late score fusion of pose-guided pooling classifiers PPC-5 + PPC-7 + PPC-8 and the I3D logits",
+   "venue": "WACV 2021",
+   "year": 2021,
+   "arxiv": null,
+   "modality": "RGB+pose (OpenPose hand keypoints guide pooling of I3D feature maps)",
+   "extra_data": "no sign data (I3D initialised from Charades-pretrained weights)",
+   "WLASL100": {
+    "pi": 75.67,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": 68.3,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": 56.68,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 38.84,
+    "pc": null
+   }
+  },
+  {
+   "method": "I3D pretrained on BSL-1K (Albanie et al.)",
+   "variant": "I3D (Kinetics init) pretrained on BSL-1K with mouth masking, fine-tuned on WLASL; 64-frame input; test-time centre crop + sliding window (stride 8 frames) score averaging",
+   "venue": "ECCV 2020",
+   "year": 2020,
+   "arxiv": "2007.12131",
+   "modality": "RGB",
+   "extra_data": "BSL-1K (BSL TV broadcast video, ~1,000 h, 1K-sign vocabulary, labels from mouthing-based keyword spotting)",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 46.82,
+    "pc": 44.72
+   }
+  },
+  {
+   "method": "HMA (Hu et al.)",
+   "variant": "Ours (Hand + RGB): hand-model-aware network on RGB hand crops, late-fused with the full-frame RGB (I3D) baseline",
+   "venue": "AAAI 2021",
+   "year": 2021,
+   "arxiv": null,
+   "modality": "RGB (hand crops located with OpenPose; MANO hand prior) + full-frame RGB fusion",
+   "extra_data": "none",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 51.39,
+    "pc": 48.75
+   }
+  },
+  {
+   "method": "TCK (Li et al.)",
+   "variant": "I3D backbone + transfer of cross-domain knowledge from subtitled news signs (prototypical memory + temporal attention)",
+   "venue": "CVPR 2020",
+   "year": 2020,
+   "arxiv": "2003.03703",
+   "modality": "RGB",
+   "extra_data": "subtitled ASL news-broadcast videos collected from the web (weakly labelled news signs); I3D Kinetics init",
+   "WLASL100": {
+    "pi": 77.52,
+    "pc": 77.55
+   },
+   "WLASL300": {
+    "pi": 68.56,
+    "pc": 68.75
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": null,
+    "pc": null
+   }
+  },
+  {
+   "method": "BEST (Zhao et al.)",
+   "variant": "Ours (+R): BEST pose model late-fused with an RGB I3D model",
+   "venue": "AAAI 2023",
+   "year": 2023,
+   "arxiv": "2302.05075",
+   "modality": "pose+RGB",
+   "extra_data": "self-supervised pose pretraining on the union of the training sets of NMFs-CSL, SLR500, WLASL and MSASL (no external sign data)",
+   "WLASL100": {
+    "pi": 81.01,
+    "pc": 81.63
+   },
+   "WLASL300": {
+    "pi": 75.6,
+    "pc": 76.12
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 54.59,
+    "pc": 52.12
+   }
+  },
+  {
+   "method": "SignBERT (Hu et al.)",
+   "variant": "Ours (H+R): SignBERT hand-pose model late-fused (score sum) with the full-frame RGB I3D baseline",
+   "venue": "ICCV 2021",
+   "year": 2021,
+   "arxiv": "2110.05382",
+   "modality": "pose+RGB",
+   "extra_data": "self-supervised hand-pose pretraining on pose sequences from sign-language data (sources not enumerated in the paper); MANO hand prior",
+   "WLASL100": {
+    "pi": 82.56,
+    "pc": 83.3
+   },
+   "WLASL300": {
+    "pi": 74.4,
+    "pc": 75.27
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 54.69,
+    "pc": 52.08
+   }
+  },
+  {
+   "method": "SAM-SLR (Jiang et al.)",
+   "variant": "SAM-SLR (v1) multi-modal ensemble, evaluated on WLASL2000 by the same authors in the SAM-SLR-v2 paper; 5 test clips",
+   "venue": "CVPRW 2021 (ChaLearn LAP challenge)",
+   "year": 2021,
+   "arxiv": "2103.08833",
+   "modality": "RGB+pose (+ RGB optical flow)",
+   "extra_data": "RGB 3D-CNN pretrained on Kinetics and then SLR500 (CSL), per the RGB-stream description in both papers",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 58.73,
+    "pc": 55.93
+   }
+  },
+  {
+   "method": "SAM-SLR-v2 (Jiang et al.)",
+   "variant": "Global Ensemble Model over keypoints (SL-GCN), keypoint features (SSTCN), RGB frames and RGB optical flow (3D CNNs); 5 temporal clips averaged at test",
+   "venue": "arXiv preprint (no peer-reviewed version found)",
+   "year": 2021,
+   "arxiv": "2110.06161",
+   "modality": "RGB+pose (+ RGB optical flow)",
+   "extra_data": "RGB 3D-CNN (ResNet(2+1)D-18) pretrained on Kinetics and then SLR500 (CSL), per the method section",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 59.39,
+    "pc": 56.63
+   }
+  },
+  {
+   "method": "NLA-SLR (Zuo et al.)",
+   "variant": "NLA-SLR (VKNet video+keypoint-heatmap network, language-aware label smoothing, inter-modality mixup), 3-crop temporal inference",
+   "venue": "CVPR 2023",
+   "year": 2023,
+   "arxiv": "2303.12080",
+   "modality": "RGB+pose",
+   "extra_data": "none (S3D backbones pretrained on Kinetics-400; fastText gloss word embeddings)",
+   "WLASL100": {
+    "pi": 92.64,
+    "pc": 93.08
+   },
+   "WLASL300": {
+    "pi": 86.98,
+    "pc": 87.33
+   },
+   "WLASL1000": {
+    "pi": 75.64,
+    "pc": 75.72
+   },
+   "WLASL2000": {
+    "pi": 61.26,
+    "pc": 58.31
+   }
+  },
+  {
+   "method": "SignBERT+ (Hu et al.)",
+   "variant": "Ours (+R): SignBERT+ hand-pose model late-fused with the RGB I3D baseline",
+   "venue": "IEEE TPAMI 2023 (vol. 45, no. 9)",
+   "year": 2023,
+   "arxiv": "2305.04868",
+   "modality": "pose+RGB",
+   "extra_data": "self-supervised pose pretraining on 230,246 videos: training sets of MSASL, WLASL, SLR500, RWTH-Phoenix-2014 and -2014T, plus NMFs-CSL and How2Sign",
+   "WLASL100": {
+    "pi": 84.11,
+    "pc": 85.05
+   },
+   "WLASL300": {
+    "pi": 78.44,
+    "pc": 79.12
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 55.59,
+    "pc": 53.33
+   }
+  },
+  {
+   "method": "Uni-Sign (Li et al.)",
+   "variant": "Uni-Sign RGB-pose (RTMPose keypoints + hand-crop RGB), generative pretraining then per-dataset ISLR fine-tuning",
+   "venue": "ICLR 2025",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "modality": "RGB+pose",
+   "extra_data": "YouTube-ASL (~984 h) for the ASL pretraining stages 1-2 (CSL-News is used only for CSL tasks); mT5-Base language model",
+   "WLASL100": {
+    "pi": 92.25,
+    "pc": 92.67
+   },
+   "WLASL300": {
+    "pi": 88.47,
+    "pc": 88.92
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 63.52,
+    "pc": 61.32
+   }
+  },
+  {
+   "method": "SHuBERT (Gueuwou et al.)",
+   "variant": "SHuBERT base encoder adapted with rank-1 LoRA + linear classification head",
+   "venue": "ACL 2025 (long)",
+   "year": 2025,
+   "arxiv": "2411.16765",
+   "modality": "RGB+pose (DINOv2 features of hand and face crops + MediaPipe upper-body pose)",
+   "extra_data": "YouTube-ASL (~984 h) self-supervised pretraining; DINOv2 further pretrained on YouTube-ASL crops",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 60.9,
+    "pc": 58.01
+   }
+  },
+  {
+   "method": "SignRep (Wong et al.)",
+   "variant": "Hiera-B encoder pretrained self-supervised (masked autoencoding with sign priors, feature regularisation, adversarial style loss) on YouTube-SL-25, fine-tuned with a linear classifier; single RGB model",
+   "venue": "ICCV 2025",
+   "year": 2025,
+   "arxiv": "2503.08529",
+   "modality": "RGB (keypoints only used as pretraining targets, not at inference)",
+   "extra_data": "YouTube-SL-25 (unlabelled, self-supervised); Hiera-B initialised from Kinetics MAE; WLASL videos removed from the pretraining set",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 61.05,
+    "pc": 58.89
+   }
+  },
+  {
+   "method": "StepNet (Shen et al.) - RGB",
+   "variant": "StepNet RGB (TSM-R50 backbone), single clip, centre crop",
+   "venue": "ACM TOMM 2024 (vol. 20, no. 7; DOI 10.1145/3656046)",
+   "year": 2024,
+   "arxiv": "2212.12857",
+   "modality": "RGB",
+   "extra_data": "none reported",
+   "WLASL100": {
+    "pi": 78.29,
+    "pc": 78.77
+   },
+   "WLASL300": {
+    "pi": 74.7,
+    "pc": 75.32
+   },
+   "WLASL1000": {
+    "pi": 67.91,
+    "pc": 67.76
+   },
+   "WLASL2000": {
+    "pi": 56.89,
+    "pc": 54.54
+   }
+  },
+  {
+   "method": "StepNet (Shen et al.) - R+F",
+   "variant": "StepNet R+F: late fusion of RGB and optical-flow (TVL1) StepNets, single clip",
+   "venue": "ACM TOMM 2024 (vol. 20, no. 7; DOI 10.1145/3656046)",
+   "year": 2024,
+   "arxiv": "2212.12857",
+   "modality": "RGB + optical flow",
+   "extra_data": "none reported",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 61.17,
+    "pc": 58.43
+   }
+  },
+  {
+   "method": "Scaling up Multimodal Pre-training for SLU (Zhou et al.; called 'MSLU' in Uni-Sign/SHuBERT tables)",
+   "variant": "pose-based model pretrained with sign-text contrastive learning + masked pose modelling on SL-1.5M, fine-tuned per subset",
+   "venue": "IEEE TPAMI 2025 (vol. 47, no. 12; DOI 10.1109/TPAMI.2025.3599313)",
+   "year": 2025,
+   "arxiv": "2408.08544",
+   "modality": "pose",
+   "extra_data": "SL-1.5M pose-text pretraining corpus (WLASL, MSASL, NMFs-CSL, SLR500, Phoenix-2014/2014T, CSL-Daily, How2Sign, BOBSL, plus extra InterWild hand poses)",
+   "WLASL100": {
+    "pi": 88.76,
+    "pc": 89.25
+   },
+   "WLASL300": {
+    "pi": 82.04,
+    "pc": 82.71
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 56.29,
+    "pc": 53.29
+   }
+  },
+  {
+   "method": "Geo-Sign (Fish & Bowden)",
+   "variant": "Geo-Sign (Token): Uni-Sign pose model (four part-specific ST-GCNs on RTMPose-X keypoints, mT5-Base) fine-tuned with a hyperbolic (Poincare-ball) contrastive regulariser and token-level pose-text alignment; pose only (Uni-Sign's RGB encoder removed)",
+   "venue": "NeurIPS 2025",
+   "year": 2025,
+   "arxiv": "2506.00129",
+   "modality": "pose",
+   "extra_data": "YouTube-ASL: inherits Uni-Sign's pre-trained ST-GCN weights (Sec. 4.1: trained on skeletal features of CSL-News for CSL and of YTASL for ASL); mT5-Base language model",
+   "WLASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL300": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 63.64,
+    "pc": 61.89
+   }
+  },
+  {
+   "method": "SignBERT (Hu et al.)",
+   "variant": "Ours (H): SignBERT hand-pose model alone (no RGB fusion)",
+   "venue": "ICCV 2021",
+   "year": 2021,
+   "arxiv": "2110.05382",
+   "modality": "pose",
+   "extra_data": "self-supervised hand-pose pretraining on pose sequences from sign-language data (sources not enumerated in the paper); MANO hand prior",
+   "WLASL100": {
+    "pi": 76.36,
+    "pc": 77.68
+   },
+   "WLASL300": {
+    "pi": 62.72,
+    "pc": 63.43
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 39.4,
+    "pc": 36.74
+   }
+  },
+  {
+   "method": "BEST (Zhao et al.)",
+   "variant": "Ours: BEST pose model alone (no RGB fusion)",
+   "venue": "AAAI 2023",
+   "year": 2023,
+   "arxiv": "2302.05075",
+   "modality": "pose",
+   "extra_data": "self-supervised pose pretraining on the union of the training sets of NMFs-CSL, SLR500, WLASL and MSASL (no external sign data)",
+   "WLASL100": {
+    "pi": 77.91,
+    "pc": 77.83
+   },
+   "WLASL300": {
+    "pi": 67.66,
+    "pc": 68.31
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 46.25,
+    "pc": 43.52
+   }
+  },
+  {
+   "method": "SignBERT+ (Hu et al.)",
+   "variant": "Ours: SignBERT+ pose model alone (no RGB fusion)",
+   "venue": "IEEE TPAMI 2023 (vol. 45, no. 9)",
+   "year": 2023,
+   "arxiv": "2305.04868",
+   "modality": "pose",
+   "extra_data": "self-supervised pose pretraining on 230,246 videos: training sets of MSASL, WLASL, SLR500, RWTH-Phoenix-2014 and -2014T, plus NMFs-CSL and How2Sign",
+   "WLASL100": {
+    "pi": 79.84,
+    "pc": 80.72
+   },
+   "WLASL300": {
+    "pi": 73.2,
+    "pc": 73.77
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 48.85,
+    "pc": 46.37
+   }
+  },
+  {
+   "method": "Uni-Sign (Li et al.)",
+   "variant": "Uni-Sign pose only (RTMPose keypoints), generative pretraining then per-dataset ISLR fine-tuning",
+   "venue": "ICLR 2025",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "modality": "pose",
+   "extra_data": "YouTube-ASL (~984 h) for the ASL pretraining stages 1-2 (CSL-News is used only for CSL tasks); mT5-Base language model",
+   "WLASL100": {
+    "pi": 92.24,
+    "pc": 92.75
+   },
+   "WLASL300": {
+    "pi": 88.17,
+    "pc": 88.69
+   },
+   "WLASL1000": {
+    "pi": null,
+    "pc": null
+   },
+   "WLASL2000": {
+    "pi": 63.13,
+    "pc": 60.9
+   }
+  }
+ ],
+ "MSASL": [
+  {
+   "method": "I3D (MS-ASL baseline, Vaezi Joze & Koller)",
+   "variant": "I3D (ImageNet + Kinetics init), RGB signer bounding box, 64-frame clips, trained separately on each subset",
+   "venue": "BMVC 2019",
+   "year": 2019,
+   "arxiv": "1812.01053",
+   "modality": "RGB",
+   "extra_data": "none (ImageNet + Kinetics)",
+   "MSASL100": {
+    "pi": null,
+    "pc": 81.76
+   },
+   "MSASL200": {
+    "pi": null,
+    "pc": 81.97
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": 72.5
+   },
+   "MSASL1000": {
+    "pi": null,
+    "pc": 57.69
+   }
+  },
+  {
+   "method": "I3D+BLSTM (Adaloglou et al.)",
+   "variant": "I3D (Kinetics init) + bidirectional LSTM, RGB full frame",
+   "venue": "IEEE Transactions on Multimedia, vol. 24 (2022; DOI 10.1109/TMM.2021.3070438)",
+   "year": 2022,
+   "arxiv": "2007.12530",
+   "modality": "RGB",
+   "extra_data": "none (Kinetics)",
+   "MSASL100": {
+    "pi": 72.07,
+    "pc": null
+   },
+   "MSASL200": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 40.99,
+    "pc": null
+   }
+  },
+  {
+   "method": "ST-GCN (pose baseline reported by HMA and SignBERT)",
+   "variant": "ST-GCN (Yan et al., AAAI 2018) trained by Hu et al. as the pose baseline on full-body 2D keypoints",
+   "venue": "Numbers first in HMA (AAAI 2021), reused in SignBERT (ICCV 2021). ST-GCN method: AAAI 2018",
+   "year": 2021,
+   "arxiv": "2110.05382",
+   "modality": "pose",
+   "extra_data": "none",
+   "MSASL100": {
+    "pi": 59.84,
+    "pc": 60.79
+   },
+   "MSASL200": {
+    "pi": 52.91,
+    "pc": 54.2
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 36.03,
+    "pc": 32.32
+   }
+  },
+  {
+   "method": "I3D pretrained on BSL-1K (Albanie et al.)",
+   "variant": "I3D (Kinetics init) pretrained on BSL-1K with mouth masking, fine-tuned on MS-ASL; 64-frame input; test-time centre crop + sliding window (stride 8) averaging",
+   "venue": "ECCV 2020",
+   "year": 2020,
+   "arxiv": "2007.12131",
+   "modality": "RGB",
+   "extra_data": "BSL-1K (BSL TV broadcast video, ~1,000 h, 1K-sign vocabulary, labels from mouthing-based keyword spotting)",
+   "MSASL100": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL200": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 64.71,
+    "pc": 61.55
+   }
+  },
+  {
+   "method": "TCK (Li et al.)",
+   "variant": "I3D backbone + transfer of cross-domain knowledge from subtitled news signs",
+   "venue": "CVPR 2020",
+   "year": 2020,
+   "arxiv": "2003.03703",
+   "modality": "RGB",
+   "extra_data": "subtitled ASL news-broadcast videos collected from the web; I3D Kinetics init",
+   "MSASL100": {
+    "pi": 83.04,
+    "pc": 83.91
+   },
+   "MSASL200": {
+    "pi": 80.31,
+    "pc": 81.14
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": null,
+    "pc": null
+   }
+  },
+  {
+   "method": "HMA (Hu et al.)",
+   "variant": "Ours (Hand + RGB): hand-model-aware network on RGB hand crops, late-fused with the full-frame RGB (I3D) baseline",
+   "venue": "AAAI 2021",
+   "year": 2021,
+   "arxiv": null,
+   "modality": "RGB (hand crops located with OpenPose; MANO hand prior) + full-frame RGB fusion",
+   "extra_data": "none",
+   "MSASL100": {
+    "pi": 87.45,
+    "pc": 88.14
+   },
+   "MSASL200": {
+    "pi": 85.21,
+    "pc": 86.09
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 69.39,
+    "pc": 66.54
+   }
+  },
+  {
+   "method": "BEST (Zhao et al.)",
+   "variant": "Ours (+R): BEST pose model late-fused with an RGB I3D model",
+   "venue": "AAAI 2023",
+   "year": 2023,
+   "arxiv": "2302.05075",
+   "modality": "pose+RGB",
+   "extra_data": "self-supervised pose pretraining on the union of the training sets of NMFs-CSL, SLR500, WLASL and MSASL",
+   "MSASL100": {
+    "pi": 89.56,
+    "pc": 90.08
+   },
+   "MSASL200": {
+    "pi": 86.83,
+    "pc": 87.45
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 71.21,
+    "pc": 68.24
+   }
+  },
+  {
+   "method": "SignBERT (Hu et al.)",
+   "variant": "Ours (H+R): SignBERT hand-pose model late-fused with the full-frame RGB I3D baseline",
+   "venue": "ICCV 2021",
+   "year": 2021,
+   "arxiv": "2110.05382",
+   "modality": "pose+RGB",
+   "extra_data": "self-supervised hand-pose pretraining on pose sequences from sign-language data (sources not enumerated in the paper)",
+   "MSASL100": {
+    "pi": 89.56,
+    "pc": 89.96
+   },
+   "MSASL200": {
+    "pi": 86.98,
+    "pc": 87.62
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 71.24,
+    "pc": 67.96
+   }
+  },
+  {
+   "method": "SignBERT+ (Hu et al.)",
+   "variant": "Ours (+R): SignBERT+ hand-pose model late-fused with the RGB I3D baseline",
+   "venue": "IEEE TPAMI 2023 (vol. 45, no. 9)",
+   "year": 2023,
+   "arxiv": "2305.04868",
+   "modality": "pose+RGB",
+   "extra_data": "self-supervised pose pretraining on 230,246 videos: training sets of MSASL, WLASL, SLR500, RWTH-Phoenix-2014 and -2014T, plus NMFs-CSL and How2Sign",
+   "MSASL100": {
+    "pi": 90.75,
+    "pc": 91.52
+   },
+   "MSASL200": {
+    "pi": 88.08,
+    "pc": 88.62
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 73.71,
+    "pc": 70.77
+   }
+  },
+  {
+   "method": "NLA-SLR (Zuo et al.)",
+   "variant": "NLA-SLR (VKNet video+keypoint network), 3-crop temporal inference",
+   "venue": "CVPR 2023",
+   "year": 2023,
+   "arxiv": "2303.12080",
+   "modality": "RGB+pose",
+   "extra_data": "none (S3D backbones pretrained on Kinetics-400; fastText gloss word embeddings)",
+   "MSASL100": {
+    "pi": 91.02,
+    "pc": 91.24
+   },
+   "MSASL200": {
+    "pi": 89.48,
+    "pc": 89.86
+   },
+   "MSASL500": {
+    "pi": 82.9,
+    "pc": 83.06
+   },
+   "MSASL1000": {
+    "pi": 73.8,
+    "pc": 70.95
+   }
+  },
+  {
+   "method": "Uni-Sign (Li et al.)",
+   "variant": "Uni-Sign RGB-pose (RTMPose keypoints + hand-crop RGB), generative pretraining then per-dataset ISLR fine-tuning",
+   "venue": "ICLR 2025",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "modality": "RGB+pose",
+   "extra_data": "YouTube-ASL (~984 h) for the ASL pretraining stages; mT5-Base language model",
+   "MSASL100": {
+    "pi": 93.79,
+    "pc": 94.02
+   },
+   "MSASL200": {
+    "pi": 91.02,
+    "pc": 91.56
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 78.16,
+    "pc": 76.97
+   }
+  },
+  {
+   "method": "Scaling up Multimodal Pre-training for SLU (Zhou et al.; 'MSLU')",
+   "variant": "pose-based model pretrained on SL-1.5M (sign-text contrastive + masked pose modelling), fine-tuned per subset",
+   "venue": "IEEE TPAMI 2025 (vol. 47, no. 12)",
+   "year": 2025,
+   "arxiv": "2408.08544",
+   "modality": "pose",
+   "extra_data": "SL-1.5M pose-text pretraining corpus (includes MSASL/WLASL training data, NMFs-CSL, SLR500, Phoenix, CSL-Daily, How2Sign, BOBSL)",
+   "MSASL100": {
+    "pi": 91.54,
+    "pc": 91.75
+   },
+   "MSASL200": {
+    "pi": 87.79,
+    "pc": 88.58
+   },
+   "MSASL500": {
+    "pi": null,
+    "pc": null
+   },
+   "MSASL1000": {
+    "pi": 74.07,
+    "pc": 71.81
+   }
+  }
+ ]
+}

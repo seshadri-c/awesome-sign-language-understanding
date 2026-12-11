@@ -1,0 +1,1075 @@
+{
+ "rows": [
+  {
+   "method": "SubUNets",
+   "variant": "Expert SubUNets + HMM-LM decoding (best result)",
+   "venue": "ICCV",
+   "year": 2017,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "Full frames + hand patches; CaffeNet layers pre-trained on ImageNet; Hand SubUNet trained with One-Million-Hands hand-shape labels; HMM topology + pre-learnt language model at decoding",
+   "P2014": {
+    "dev": 40.8,
+    "test": 40.7
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "SubUNets",
+   "variant": "CSL-Daily result run by the SignBT authors",
+   "venue": "ICCV",
+   "year": 2017,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": 41.4,
+    "test": 41.0
+   }
+  },
+  {
+   "method": "LS-HAN",
+   "variant": "hand-sequence-only model (PHOENIX); full model on CSL",
+   "venue": "AAAI",
+   "year": 2018,
+   "arxiv": "1801.10111",
+   "input": "RGB",
+   "extra": "Two-stream 3D CNN pre-trained on an isolated Chinese SLR dataset; Faster R-CNN hand detector pre-trained on VOC2007 person-layout",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "LS-HAN",
+   "variant": "CSL-Daily re-implementation (LS-HAN*)",
+   "venue": "AAAI",
+   "year": 2018,
+   "arxiv": "1801.10111",
+   "input": "RGB",
+   "extra": "",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": 39.0,
+    "test": 39.4
+   }
+  },
+  {
+   "method": "Hybrid CNN-HMM (Deep Sign)",
+   "variant": "log-linear combination of 2 models (best reported)",
+   "venue": "IJCV",
+   "year": 2018,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "Right (dominant) hand crops only; GoogLeNet pre-trained on ILSVRC/ImageNet then fine-tuned; 7-state x 2 HMM; ensemble of re-alignment iterations 9 and 10",
+   "P2014": {
+    "dev": 31.6,
+    "test": 32.5
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "Hybrid CNN-HMM (Deep Sign)",
+   "variant": "single model (re-alignment iteration 10)",
+   "venue": "IJCV",
+   "year": 2018,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "Right-hand crops; GoogLeNet pre-trained on ImageNet",
+   "P2014": {
+    "dev": 33.6,
+    "test": 34.6
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "DNF",
+   "variant": "RGB",
+   "venue": "IEEE TMM",
+   "year": 2019,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "GoogLeNet (backbone column of citing papers); iterative training (alignment proposals used to fine-tune the feature extractor)",
+   "P2014": {
+    "dev": 23.8,
+    "test": 24.4
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "DNF",
+   "variant": "RGB + optical flow",
+   "venue": "IEEE TMM",
+   "year": 2019,
+   "arxiv": null,
+   "input": "RGB+flow",
+   "extra": "GoogLeNet; iterative training; optical-flow stream",
+   "P2014": {
+    "dev": 23.1,
+    "test": 22.9
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "DNF",
+   "variant": "CSL-Daily re-implementation ('TIN-Iterative*')",
+   "venue": "IEEE TMM",
+   "year": 2019,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": 32.8,
+    "test": 32.4
+   }
+  },
+  {
+   "method": "CNN-LSTM-HMM",
+   "variant": "multi-stream, best per dataset (P14: 2-stream gloss+mouth; P14T: 3-stream gloss+mouth+hand, tracked crops)",
+   "venue": "IEEE TPAMI",
+   "year": 2020,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "GoogLeNet pre-trained on ILSVRC-2012; weak mouth-shape labels inferred from German translations; weak hand-shape labels from sign-language dictionaries (Danish/NZ); tracked hand & face crops feed the extra streams",
+   "P2014": {
+    "dev": 26.0,
+    "test": 26.0
+   },
+   "P2014T": {
+    "dev": 22.1,
+    "test": 24.1
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "CNN-LSTM-HMM",
+   "variant": "1-stream (no external alignment)",
+   "venue": "IEEE TPAMI",
+   "year": 2020,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "GoogLeNet pre-trained on ILSVRC-2012",
+   "P2014": {
+    "dev": 27.5,
+    "test": 28.3
+   },
+   "P2014T": {
+    "dev": 24.5,
+    "test": 26.5
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "FCN",
+   "variant": "FCN + GFE (main result)",
+   "venue": "ECCV",
+   "year": 2020,
+   "arxiv": "2007.12402",
+   "input": "RGB",
+   "extra": "Trained end-to-end without pre-training (per paper)",
+   "P2014": {
+    "dev": 23.7,
+    "test": 23.9
+   },
+   "P2014T": {
+    "dev": 23.3,
+    "test": 25.1
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "FCN",
+   "variant": "CSL-Daily re-implementation ('FCN-GFE*')",
+   "venue": "ECCV",
+   "year": 2020,
+   "arxiv": "2007.12402",
+   "input": "RGB",
+   "extra": "",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": 33.2,
+    "test": 32.5
+   }
+  },
+  {
+   "method": "FCN",
+   "variant": "offline re-implementation by Zuo et al.",
+   "venue": "ECCV",
+   "year": 2020,
+   "arxiv": "2007.12402",
+   "input": "RGB",
+   "extra": "",
+   "P2014": {
+    "dev": 23.9,
+    "test": 24.2
+   },
+   "P2014T": {
+    "dev": 23.0,
+    "test": 24.5
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "Joint-SLRT (Sign Language Transformers)",
+   "variant": "Sign2(Gloss+Text), best recognition (lambda_R=5, lambda_T=1)",
+   "venue": "CVPR",
+   "year": 2020,
+   "arxiv": "2003.13830",
+   "input": "RGB",
+   "extra": "Frame features from a CNN pre-trained in the CNN+LSTM+HMM setup on PHOENIX (sign data); joint CTC-gloss + text supervision",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": 24.61,
+    "test": 24.49
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "Joint-SLRT (Sign Language Transformers)",
+   "variant": "Sign2Gloss only (lambda_T=0)",
+   "venue": "CVPR",
+   "year": 2020,
+   "arxiv": "2003.13830",
+   "input": "RGB",
+   "extra": "Same pre-trained CNN features",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": 24.88,
+    "test": 24.59
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "Joint-SLRT (Sign Language Transformers)",
+   "variant": "CSL-Daily result run by the SignBT authors",
+   "venue": "CVPR",
+   "year": 2020,
+   "arxiv": "2003.13830",
+   "input": "RGB",
+   "extra": "",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": 33.1,
+    "test": 32.0
+   }
+  },
+  {
+   "method": "PiSLTRc",
+   "variant": "PiSLTRc-R (sign2gloss)",
+   "venue": "IEEE TMM",
+   "year": 2022,
+   "arxiv": "2107.12600",
+   "input": "RGB",
+   "extra": "Frame features from the CNN-LSTM-HMM pre-trained backbone (as Joint-SLRT)",
+   "P2014": {
+    "dev": 23.4,
+    "test": 23.2
+   },
+   "P2014T": {
+    "dev": 21.8,
+    "test": 22.9
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "SignBT",
+   "variant": "BN-TIN + Bi-GRU sign-to-gloss (best CSLR in paper)",
+   "venue": "CVPR",
+   "year": 2021,
+   "arxiv": "2105.12397",
+   "input": "RGB",
+   "extra": "BN-TIN initialised with ImageNet weights; CTC training (back-translation only affects SLT)",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": 22.7,
+    "test": 23.9
+   },
+   "CSLDaily": {
+    "dev": 33.2,
+    "test": 32.2
+   }
+  },
+  {
+   "method": "SignBT",
+   "variant": "BN-TIN + Transformer encoder (S2G used as sign embedding)",
+   "venue": "CVPR",
+   "year": 2021,
+   "arxiv": "2105.12397",
+   "input": "RGB",
+   "extra": "BN-TIN initialised with ImageNet weights",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": 23.0,
+    "test": 24.1
+   },
+   "CSLDaily": {
+    "dev": 33.6,
+    "test": 33.1
+   }
+  },
+  {
+   "method": "VAC",
+   "variant": "ResNet18 + gloss-wise temporal layer + VAC",
+   "venue": "ICCV",
+   "year": 2021,
+   "arxiv": "2104.02330",
+   "input": "RGB",
+   "extra": "ResNet18 backbone; VE + VA auxiliary losses",
+   "P2014": {
+    "dev": 21.2,
+    "test": 22.3
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "VAC",
+   "variant": "VAC as the baseline of SEN",
+   "venue": "ICCV",
+   "year": 2021,
+   "arxiv": "2104.02330",
+   "input": "RGB",
+   "extra": "",
+   "P2014": {
+    "dev": 21.2,
+    "test": 22.3
+   },
+   "P2014T": {
+    "dev": 21.1,
+    "test": 22.8
+   },
+   "CSLDaily": {
+    "dev": 32.8,
+    "test": 32.3
+   }
+  },
+  {
+   "method": "SMKD",
+   "variant": "SMKD (ResNet18)",
+   "venue": "ICCV",
+   "year": 2021,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "ResNet18 pre-trained on ImageNet",
+   "P2014": {
+    "dev": 20.8,
+    "test": 21.0
+   },
+   "P2014T": {
+    "dev": 20.8,
+    "test": 22.4
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "STMC",
+   "variant": "SMC + TMC (full model), AAAI version",
+   "venue": "AAAI",
+   "year": 2020,
+   "arxiv": "2002.03187",
+   "input": "RGB",
+   "extra": "VGG11; HRNet upper-body keypoints supervise the built-in pose branch during training (RGB only at test); staged optimisation with pseudo-labels",
+   "P2014": {
+    "dev": 21.1,
+    "test": 20.7
+   },
+   "P2014T": {
+    "dev": 19.6,
+    "test": 21.0
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "MMTLB",
+   "variant": "visual encoder Sign2Gloss (S3D; K-400 -> WLASL -> Sign2Gloss)",
+   "venue": "CVPR",
+   "year": 2022,
+   "arxiv": "2203.04287",
+   "input": "RGB",
+   "extra": "S3D pre-trained on Kinetics-400, then WLASL",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": 21.9,
+    "test": 22.45
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "C2SLR",
+   "variant": "VLT backbone + SAC + SEC (CVPR)",
+   "venue": "CVPR",
+   "year": 2022,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "ResNet18-based VLT; HRNet (MPII) keypoint heatmaps used only as training supervision of the spatial attention",
+   "P2014": {
+    "dev": 20.5,
+    "test": 20.4
+   },
+   "P2014T": {
+    "dev": 20.2,
+    "test": 20.4
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "C2SLR",
+   "variant": "journal extension (Zuo & Mak, ACM TOMM 2024), C2SLR row",
+   "venue": "ACM TOMM",
+   "year": 2024,
+   "arxiv": "2212.13023",
+   "input": "RGB",
+   "extra": "Same as CVPR version (keypoint heatmaps only in training)",
+   "P2014": {
+    "dev": 20.5,
+    "test": 20.4
+   },
+   "P2014T": {
+    "dev": 20.2,
+    "test": 20.4
+   },
+   "CSLDaily": {
+    "dev": 31.9,
+    "test": 31.0
+   }
+  },
+  {
+   "method": "TLP",
+   "variant": "ResNet18 + temporal lift pooling",
+   "venue": "ECCV",
+   "year": 2022,
+   "arxiv": "2207.08734",
+   "input": "RGB",
+   "extra": "ResNet18 backbone",
+   "P2014": {
+    "dev": 19.7,
+    "test": 20.8
+   },
+   "P2014T": {
+    "dev": 19.4,
+    "test": 21.2
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "TwoStream-SLR",
+   "variant": "full model (video + keypoint streams)",
+   "venue": "NeurIPS",
+   "year": 2022,
+   "arxiv": "2211.01367",
+   "input": "RGB+pose",
+   "extra": "Two S3D backbones pre-trained on Kinetics-400; HRNet (COCO-WholeBody) keypoint heatmaps",
+   "P2014": {
+    "dev": 18.4,
+    "test": 18.8
+   },
+   "P2014T": {
+    "dev": 17.7,
+    "test": 19.3
+   },
+   "CSLDaily": {
+    "dev": 25.4,
+    "test": 25.3
+   }
+  },
+  {
+   "method": "TwoStream-SLR",
+   "variant": "keypoint stream only",
+   "venue": "NeurIPS",
+   "year": 2022,
+   "arxiv": "2211.01367",
+   "input": "pose",
+   "extra": "S3D on HRNet (COCO-WholeBody) keypoint heatmaps; paper states its S3D backbone is pre-trained on Kinetics-400",
+   "P2014": {
+    "dev": 28.56,
+    "test": 28.0
+   },
+   "P2014T": {
+    "dev": 27.14,
+    "test": 27.19
+   },
+   "CSLDaily": {
+    "dev": 34.59,
+    "test": 34.08
+   }
+  },
+  {
+   "method": "TwoStream-SLR",
+   "variant": "video stream only",
+   "venue": "NeurIPS",
+   "year": 2022,
+   "arxiv": "2211.01367",
+   "input": "RGB",
+   "extra": "S3D pre-trained on Kinetics-400",
+   "P2014": {
+    "dev": 22.44,
+    "test": 23.32
+   },
+   "P2014T": {
+    "dev": 21.08,
+    "test": 22.42
+   },
+   "CSLDaily": {
+    "dev": 28.88,
+    "test": 28.5
+   }
+  },
+  {
+   "method": "SEN",
+   "variant": "ResNet18 + SSEM + TSEM",
+   "venue": "AAAI",
+   "year": 2023,
+   "arxiv": "2211.17081",
+   "input": "RGB",
+   "extra": "ResNet18 pre-trained on ImageNet; VE/VA losses from VAC",
+   "P2014": {
+    "dev": 19.5,
+    "test": 21.0
+   },
+   "P2014T": {
+    "dev": 19.3,
+    "test": 20.7
+   },
+   "CSLDaily": {
+    "dev": 31.1,
+    "test": 30.7
+   }
+  },
+  {
+   "method": "CorrNet",
+   "variant": "ResNet18 + correlation & identification modules",
+   "venue": "CVPR",
+   "year": 2023,
+   "arxiv": "2303.03202",
+   "input": "RGB",
+   "extra": "ResNet18 pre-trained on ImageNet",
+   "P2014": {
+    "dev": 18.8,
+    "test": 19.4
+   },
+   "P2014T": {
+    "dev": 18.9,
+    "test": 20.5
+   },
+   "CSLDaily": {
+    "dev": 30.6,
+    "test": 30.1
+   }
+  },
+  {
+   "method": "CVT-SLR",
+   "variant": "Ours4 (pre-trained VAE + contrastive alignment)",
+   "venue": "CVPR",
+   "year": 2023,
+   "arxiv": "2303.05725",
+   "input": "RGB",
+   "extra": "Pre-trained ResNet18 visual module (configured as SMKD); VAE textual module pre-trained on PHOENIX-2014 training glosses",
+   "P2014": {
+    "dev": 19.8,
+    "test": 20.1
+   },
+   "P2014T": {
+    "dev": 19.4,
+    "test": 20.3
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "CTCA",
+   "variant": "CTCA (dual-path network + cross-context distillation)",
+   "venue": "CVPR",
+   "year": 2023,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "ResNet18 spatial module; frozen pre-trained BERT gloss embeddings in a training-only distillation loss",
+   "P2014": {
+    "dev": 19.5,
+    "test": 20.1
+   },
+   "P2014T": {
+    "dev": 19.3,
+    "test": 20.3
+   },
+   "CSLDaily": {
+    "dev": 31.3,
+    "test": 29.4
+   }
+  },
+  {
+   "method": "AdaBrowse",
+   "variant": "alpha = 0.15 (main setting, 254 GFLOPs)",
+   "venue": "ACM MM",
+   "year": 2023,
+   "arxiv": "2308.08327",
+   "input": "RGB",
+   "extra": "ResNet18 pre-trained on ImageNet (+ lightweight candidate subnetworks)",
+   "P2014": {
+    "dev": 19.6,
+    "test": 20.8
+   },
+   "P2014T": {
+    "dev": 19.4,
+    "test": 20.6
+   },
+   "CSLDaily": {
+    "dev": 31.3,
+    "test": 30.6
+   }
+  },
+  {
+   "method": "AdaBrowse+",
+   "variant": "alpha = 0.10 (main setting, 171 GFLOPs)",
+   "venue": "ACM MM",
+   "year": 2023,
+   "arxiv": "2308.08327",
+   "input": "RGB",
+   "extra": "ResNet18 pre-trained on ImageNet (+ lightweight candidates, spatial + temporal redundancy)",
+   "P2014": {
+    "dev": 19.6,
+    "test": 20.7
+   },
+   "P2014T": {
+    "dev": 19.5,
+    "test": 20.6
+   },
+   "CSLDaily": {
+    "dev": 31.2,
+    "test": 30.7
+   }
+  },
+  {
+   "method": "SignBERT+",
+   "variant": "pose only",
+   "venue": "IEEE TPAMI",
+   "year": 2023,
+   "arxiv": "2305.04868",
+   "input": "pose",
+   "extra": "Self-supervised hand-model-aware pre-training on 230,246 pose sequences (training sets of MSASL, WLASL, SLR500, PHOENIX-2014/2014T plus extra data); MMPose 133 keypoints",
+   "P2014": {
+    "dev": 34.0,
+    "test": 34.1
+   },
+   "P2014T": {
+    "dev": 32.9,
+    "test": 33.6
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "SignBERT+",
+   "variant": "(+R): pose model fused with an RGB baseline (DNF)",
+   "venue": "IEEE TPAMI",
+   "year": 2023,
+   "arxiv": "2305.04868",
+   "input": "RGB+pose",
+   "extra": "As pose-only, plus late fusion with the RGB DNF baseline [29]",
+   "P2014": {
+    "dev": 19.9,
+    "test": 20.0
+   },
+   "P2014T": {
+    "dev": 18.8,
+    "test": 19.9
+   },
+   "CSLDaily": {
+    "dev": null,
+    "test": null
+   }
+  },
+  {
+   "method": "MSKA",
+   "variant": "MSKA-SLR",
+   "venue": "Pattern Recognition",
+   "year": 2025,
+   "arxiv": "2405.05672",
+   "input": "pose",
+   "extra": "HRNet (COCO-WholeBody) keypoints; no pre-training on sign data (Table 1 'Pre' = no)",
+   "P2014": {
+    "dev": 21.7,
+    "test": 22.1
+   },
+   "P2014T": {
+    "dev": 20.1,
+    "test": 20.5
+   },
+   "CSLDaily": {
+    "dev": 28.2,
+    "test": 27.8
+   }
+  },
+  {
+   "method": "CorrNet+",
+   "variant": "CorrNet+ (CSLR setting)",
+   "venue": "arXiv preprint",
+   "year": 2024,
+   "arxiv": "2404.11111",
+   "input": "RGB",
+   "extra": "ResNet18 pre-trained on ImageNet",
+   "P2014": {
+    "dev": 18.0,
+    "test": 18.2
+   },
+   "P2014T": {
+    "dev": 17.2,
+    "test": 19.1
+   },
+   "CSLDaily": {
+    "dev": 28.6,
+    "test": 28.2
+   }
+  },
+  {
+   "method": "Uni-Sign",
+   "variant": "RGB + pose",
+   "venue": "ICLR",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "input": "RGB+pose",
+   "extra": "Pre-training on CSL-News (1,985 h of Chinese SL news video with text); mT5-Base language model; EfficientNet-B0 (ImageNet) for RGB; generative fine-tuning without CTC",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": 26.7,
+    "test": 26.0
+   }
+  },
+  {
+   "method": "Uni-Sign",
+   "variant": "pose only",
+   "venue": "ICLR",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "input": "pose",
+   "extra": "Pre-training on CSL-News; mT5-Base",
+   "P2014": {
+    "dev": null,
+    "test": null
+   },
+   "P2014T": {
+    "dev": null,
+    "test": null
+   },
+   "CSLDaily": {
+    "dev": 28.2,
+    "test": 27.4
+   }
+  },
+  {
+   "method": "Online CSLR (Zuo, Wei & Mak)",
+   "variant": "ONLINE: sliding window W=16",
+   "venue": "EMNLP",
+   "year": 2024,
+   "arxiv": "2401.05336",
+   "input": "RGB+pose",
+   "extra": "Two-stream S3D (RGB + HRNet keypoint heatmaps) ISLR model trained on signs segmented from the training videos by a pre-trained TwoStream-SLR (CTC forced alignment)",
+   "P2014": {
+    "dev": 22.6,
+    "test": 22.1
+   },
+   "P2014T": {
+    "dev": 22.2,
+    "test": 22.1
+   },
+   "CSLDaily": {
+    "dev": 30.2,
+    "test": 29.3
+   }
+  },
+  {
+   "method": "Online CSLR (Zuo, Wei & Mak)",
+   "variant": "OFFLINE: TwoStream-SLR boosted by the online model via an adapter",
+   "venue": "EMNLP",
+   "year": 2024,
+   "arxiv": "2401.05336",
+   "input": "RGB+pose",
+   "extra": "Frozen online model + frozen TwoStream-SLR; adapter and classification head fine-tuned",
+   "P2014": {
+    "dev": 17.9,
+    "test": 18.0
+   },
+   "P2014T": {
+    "dev": 17.2,
+    "test": 18.6
+   },
+   "CSLDaily": {
+    "dev": 24.8,
+    "test": 24.4
+   }
+  },
+  {
+   "method": "SlowFastSign",
+   "variant": "SlowFast101 + BFF + PFE",
+   "venue": "ICASSP",
+   "year": 2024,
+   "arxiv": "2309.12304",
+   "input": "RGB",
+   "extra": "SlowFast101 pre-trained on Kinetics-600; VE/VA losses from VAC",
+   "P2014": {
+    "dev": 18.0,
+    "test": 18.3
+   },
+   "P2014T": {
+    "dev": 17.7,
+    "test": 18.7
+   },
+   "CSLDaily": {
+    "dev": 25.5,
+    "test": 24.9
+   }
+  },
+  {
+   "method": "TCNet",
+   "variant": "ResNet18 + TCNet blocks (trajectory + correlation)",
+   "venue": "AAAI",
+   "year": 2024,
+   "arxiv": "2403.11818",
+   "input": "RGB",
+   "extra": "ResNet18; pre-trained SPyNet optical-flow estimator in the trajectory module; VE/VA losses",
+   "P2014": {
+    "dev": 18.1,
+    "test": 18.9
+   },
+   "P2014T": {
+    "dev": 18.3,
+    "test": 19.4
+   },
+   "CSLDaily": {
+    "dev": 29.7,
+    "test": 29.3
+   }
+  },
+  {
+   "method": "SignGraph",
+   "variant": "MultiSignGraph (multiscale)",
+   "venue": "CVPR",
+   "year": 2024,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "ImageNet-pre-trained backbone (Table 4 'P' column)",
+   "P2014": {
+    "dev": 18.2,
+    "test": 19.1
+   },
+   "P2014T": {
+    "dev": 17.8,
+    "test": 19.1
+   },
+   "CSLDaily": {
+    "dev": 27.3,
+    "test": 26.4
+   }
+  },
+  {
+   "method": "SignGraph",
+   "variant": "SignGraph (single scale)",
+   "venue": "CVPR",
+   "year": 2024,
+   "arxiv": null,
+   "input": "RGB",
+   "extra": "ImageNet-pre-trained backbone",
+   "P2014": {
+    "dev": 18.4,
+    "test": 20.1
+   },
+   "P2014T": {
+    "dev": 18.3,
+    "test": 20.0
+   },
+   "CSLDaily": {
+    "dev": 28.4,
+    "test": 27.4
+   }
+  },
+  {
+   "method": "OLMD",
+   "variant": "Orientation-aware Long-term Motion Decoupling: ResNet34 + long-term motion aggregation (context 9) + cascaded horizontal/vertical motion purification + stage and cross-stage coupling; 1D-CNN + BiLSTM; CTC + self-distillation",
+   "venue": "AAAI",
+   "year": 2025,
+   "arxiv": "2503.08205",
+   "input": "RGB",
+   "extra": "ResNet34 pre-trained on ImageNet; single-cue (RGB video only, no keypoints); single 224x224 centre crop at inference",
+   "P2014": {
+    "dev": 17.1,
+    "test": 17.2
+   },
+   "P2014T": {
+    "dev": 17.1,
+    "test": 18.4
+   },
+   "CSLDaily": {
+    "dev": 25.8,
+    "test": 24.7
+   }
+  },
+  {
+   "method": "SCOPE",
+   "variant": "Ours-SLR* w/o Context: SCOPE's gloss-recognition model without dialogue context, the variant evaluated on the public benchmarks",
+   "venue": "AAAI",
+   "year": 2025,
+   "arxiv": "2409.01073",
+   "input": "pose",
+   "extra": "DWPose whole-body 2D keypoints (77 of 133); motion encoder aligned (L2) to OpenAI text-embedding-ada-002 sentence embeddings; CTC + MWER training",
+   "P2014": {
+    "dev": 18.8,
+    "test": 19.2
+   },
+   "P2014T": {
+    "dev": 17.8,
+    "test": 19.0
+   },
+   "CSLDaily": {
+    "dev": 22.7,
+    "test": 23.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "rows": [
+  {
+   "system": "Sign2GPT",
+   "title": "Sign2GPT: Leveraging Large Language Models for Gloss-Free Sign Language Translation",
+   "venue": "ICLR",
+   "year": 2024,
+   "arxiv": "2405.04164",
+   "visual_encoder": "DINOv2 ViT-S/14 spatial backbone kept frozen with LoRA on its top 3 layers (CLS token -> linear + BN), followed by a 4-layer spatio-temporal sign-encoder transformer (local attention, window 7; strided temporal downsampling) trained from scratch and pretrained with pseudo-glosses",
+   "connector": "Gated cross-attention inside the LM: a linear layer (FC_m) maps sign features to the decoder width; zero-initialised, per-head gated cross-attention (sharing the pretrained masked-attention weights, with its own LoRA) is added to every XGLM decoder layer",
+   "lm": "XGLM (multilingual GPT-style decoder)",
+   "lm_size": "1.7B",
+   "lm_adaptation": "Frozen + LoRA (rank 4, alpha 4) on masked self-attention and on the zero-gated cross-attention; 3.8M trainable of 1.74B decoder params (Table 1b)",
+   "training_signal": "Gloss-free; pseudo-gloss pretraining of the sign encoder (spaCy lemmatisation/word segmentation + POS filter; prototype-based, order-free); then text-only cross-entropy translation (label smoothing 0.1)",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 22.52,
+    "CSL-Daily": 15.4
+   },
+   "limitation": "(evident) Evaluated only on PHOENIX-2014T and CSL-Daily; the frozen 1.7B XGLM is adapted only through rank-4 LoRA and gated cross-attention (no limitations section)."
+  },
+  {
+   "system": "SignLLM (Gong et al.)",
+   "title": "LLMs are Good Sign Language Translators",
+   "venue": "CVPR",
+   "year": 2024,
+   "arxiv": "2404.00925",
+   "visual_encoder": "ResNet18 (ImageNet-pretrained) + two Conv3D layers on 13-frame clips (clip gap 4) = VQ-Sign visual encoder; trained with a self-supervised context-prediction (contrastive) loss and again during fine-tuning (whether ResNet18 weights are updated is not stated)",
+   "connector": "Discrete codebook / VQ tokens: clip features quantised to a 256-entry character-level codebook (VQ-Sign), regrouped into word-level tokens by an optimal-transport codebook reconstruction (CRA), then mapped into LLaMA's embedding space by a 2-layer FC+ReLU projection; an MMD loss aligns sign-token and text-token distributions",
+   "lm": "LLaMA (LLaMA-7B, 16-bit)",
+   "lm_size": "7B",
+   "lm_adaptation": "Frozen (no LoRA in the proposed model; LoRA appears only in the 'Encoder + FT' ablation baseline)",
+   "training_signal": "Gloss-free; self-supervised VQ-Sign context-prediction pretraining; codebook reconstruction + MMD sign-text alignment; fine-tuning with L_VQ + MMD + cross-entropy to the ground-truth text through the frozen LLM; a text prompt instructs the translation",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 23.4,
+    "CSL-Daily": 15.75
+   },
+   "limitation": "(evident) Only PHOENIX-2014T and CSL-Daily; performance hinges on the learned discrete codebook (without VQ-Sign, PHOENIX test B-4 falls from 23.40 to 13.13, Tab. 5)."
+  },
+  {
+   "system": "FLa-LLM",
+   "title": "Factorized Learning Assisted with Large Language Model for Gloss-free Sign Language Translation",
+   "venue": "LREC-COLING",
+   "year": 2024,
+   "arxiv": "2403.12556",
+   "visual_encoder": "ResNet18 (ImageNet-pretrained) + local temporal module (Conv1D-BN-ReLU) on 4x temporally downsampled video; trained in stage 1 ('visual initialing') with a lightweight 3-layer Transformer translator (Light-T), then frozen in stage 2",
+   "connector": "Linear/MLP projector into the LM input-embedding space: an 'LLM-Adapter' MLP with one hidden layer replaces the word-embedding layer of the mBART encoder",
+   "lm": "mBART-large-cc25 (encoder-decoder; vocabulary trimmed to the training corpus)",
+   "lm_size": "680M (as stated in the paper)",
+   "lm_adaptation": "Full fine-tuning (LR 1e-5 for the LLM, 1e-3 for the adapter); visual encoder frozen",
+   "training_signal": "Gloss-free, text-only cross-entropy (label smoothing 0.2) in both stages of the factorized two-stage training",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily",
+    "How2Sign"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 23.09,
+    "CSL-Daily": 14.2,
+    "How2Sign": 9.66
+   },
+   "limitation": "(stated) Factorized two-stage training is more cumbersome than end-to-end training, and full fine-tuning of the LLM limits the usable LLM scale (PEFT left to future work)."
+  },
+  {
+   "system": "SpaMo",
+   "title": "An Efficient Gloss-Free Sign Language Translation Using Spatial Configurations and Motion Dynamics with LLMs",
+   "venue": "NAACL (main)",
+   "year": 2025,
+   "arxiv": "2408.10593",
+   "visual_encoder": "Frozen, no sign-domain fine-tuning: CLIP ViT-L/14 spatial encoder with S2 multi-scale (224/448 sub-images) + VideoMAE-L/16 motion encoder on 16-frame clips (stride 8)",
+   "connector": "Linear/MLP projector into the LM input-embedding space: 'Sign Adapter' = per-stream linear projections + 1D TCN + cross-modal MLP (LLaVA-style), followed by an instructive prompt with in-context translation examples",
+   "lm": "Flan-T5-XL (PHOENIX-2014T, How2Sign); mT0-XL (CSL-Daily)",
+   "lm_size": "3B (Flan-T5-XL); 3.5B (mT0-XL), as listed in Table 4",
+   "lm_adaptation": "LoRA (22.7M trainable params with Flan-T5-XL, Table 4)",
+   "training_signal": "Gloss-free; VT-Align softmax-contrastive warm-up (only the Sign Adapter, against frozen LLM token embeddings of the target text; 4K steps, 15K on How2Sign), then joint LoRA training with cross-entropy + continued VT-Align loss; prompt with Google-Translate multilingual ICL examples from the training set",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily",
+    "How2Sign"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 24.32,
+    "CSL-Daily": 20.55,
+    "How2Sign": 10.11
+   },
+   "limitation": "(stated) Relies on general-domain frozen visual encoders and is evaluated only in a constrained, non-scaled data setting on DGS, CSL and ASL."
+  },
+  {
+   "system": "Uni-Sign",
+   "title": "Uni-Sign: Toward Unified Sign Language Understanding at Scale",
+   "venue": "ICLR",
+   "year": 2025,
+   "arxiv": "2501.15187",
+   "visual_encoder": "Pose: RTMPose-x keypoints (69 of 133, four part groups) -> per-group 3-layer spatial GCN + 3-layer ST-GCN temporal encoders; RGB-pose setting adds an ImageNet EfficientNet-B0 on 112x112 hand crops, sampled by low keypoint confidence and fused with hand-pose features via a prior-guided deformable-attention (PGF) module with a zero-initialised gate; everything trained",
+   "connector": "Linear/MLP projector into the LM input-embedding space: concatenated part features are 'projected to match the dimension of the language model' and fed to mT5 (projection type not specified)",
+   "lm": "mT5-Base (encoder-decoder)",
+   "lm_size": "582.4M (Table 12)",
+   "lm_adaptation": "Full fine-tuning (all parameters updated in all three stages, App. C)",
+   "training_signal": "Gloss-free for SLT (text only); large-scale generative language-modelling pretraining on CSL-News (1,985 h, Chinese) or YouTube-ASL (stage 1 pose-only, stage 2 RGB-pose), then task fine-tuning with the same text-generation loss",
+   "datasets": [
+    "CSL-Daily",
+    "How2Sign",
+    "OpenASL"
+   ],
+   "bleu4": {
+    "CSL-Daily": 26.36,
+    "How2Sign": 14.9,
+    "OpenASL": 23.14
+   },
+   "limitation": "(stated) All parameters are fine-tuned in every stage, which is computationally demanding, and a finely annotated open-domain large-scale benchmark is lacking; results rely on 1,985 h CSL-News / YouTube-ASL pretraining."
+  },
+  {
+   "system": "LLaVA-SLT",
+   "title": "LLaVA-SLT: Visual Language Tuning for Sign Language Translation",
+   "venue": "arXiv",
+   "year": 2024,
+   "arxiv": "2412.16524",
+   "visual_encoder": "Hierarchical encoder: DINOv2 ViT-B/14-distilled frame encoder at 336x336 tuned with LoRA (r=8, alpha=16) + 4-layer local-attention transformer (word level, SignCL regulariser, x4 downsampling) + 8-layer full-attention transformer (sentence level), CLIP-style contrastively pretrained against a pretrained mBART text encoder; frozen during visual-language tuning, then briefly unfrozen for low-LR full-tuning",
+   "connector": "Linear/MLP projector into the LM input-embedding space: 2-layer MLP (LLaVA-1.5 style) maps word-level visual tokens into the LLM token-embedding space, inserted into the chat template with task and format prompts",
+   "lm": "Qwen2.5-Instruct for CSL (3B/7B/14B studied); LLaMA-3.1-8B-Instruct for PHOENIX-2014T",
+   "lm_size": "14B (Qwen2.5, CSL-Daily headline; see notes); 8B (LLaMA-3.1, PHOENIX-2014T)",
+   "lm_adaptation": "LoRA (r=8, alpha=16) for linguistic continued pretraining; LLM frozen while the MLP connector is trained; then additional full-tuning of visual encoder + LLM ('LoRA if used') at LR 1e-5",
+   "training_signal": "Video side gloss-free, but LLM continued pretraining (next-token) uses CSL-Corpus text including >20k gloss-text pairs plus web/book text (skipped for PHOENIX-2014T); CLIP + SignCL contrastive visual pretraining; visual instruction tuning with cross-entropy on the response; optional extra CSL-400h video-text data",
+   "datasets": [
+    "CSL-Daily",
+    "PHOENIX-2014T"
+   ],
+   "bleu4": {
+    "CSL-Daily": 20.42,
+    "PHOENIX-2014T": 23.43
+   },
+   "limitation": "(stated) Handles only short, single-sentence and single-turn contexts, and is trained/evaluated on controlled-setting datasets (CSL-Daily, CSL-400h, PHOENIX-2014T)."
+  },
+  {
+   "system": "MMSLT",
+   "title": "Leveraging the Power of MLLMs for Gloss-Free Sign Language Translation",
+   "venue": "ICCV",
+   "year": 2025,
+   "arxiv": "2411.16789",
+   "visual_encoder": "ResNet18 (ImageNet-pretrained), fine-tuned (freezing it drops PHOENIX B-4 25.73 -> 19.96, supp. Table C.6); in addition, offline per-frame sign-language descriptions from off-the-shelf LLaVA-OneVision-7B, embedded by a frozen bert-base-cased",
+   "connector": "Text descriptions generated by an MLLM: BERT embeddings of LLaVA-OneVision-7B descriptions are approximated from visual features by a 2-layer-MLP description mapper (no MLLM at inference), concatenated with the visual features and passed through a modality adapter (Conv1D/max-pool + 2-layer MLP) into the LoRA-tuned mBART encoder",
+   "lm": "mBART-large-50-many-to-many-mmt (12-layer encoder used as multimodal encoder + 12-layer decoder)",
+   "lm_size": "~615M (409.84M encoder + 204.71M decoder, supp. Table E.2)",
+   "lm_adaptation": "LoRA on the mBART encoder (0.38% trainable) and decoder (1.54% trainable); 31.10M of 640.94M total params trainable",
+   "training_signal": "Gloss-free; multimodal-language pretraining (MMLP): CLIP-style contrastive alignment of fused video+description features with the target text (frozen mBART text encoder) + L2 description-mapper loss; then text-only cross-entropy SLT (label smoothing 0.2)",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 25.73,
+    "CSL-Daily": 21.11
+   },
+   "limitation": "(stated, supp. D-E) The MLLM is not trained on sign language and mis-describes facial cues and blurred frames; generating descriptions offline takes ~2 days (PHOENIX-2014T) and ~11 days (CSL-Daily) on 4 RTX 6000 Ada GPUs."
+  },
+  {
+   "system": "SignBind-LLM",
+   "title": "SignBind-LLM: Multi-Stage Modality Fusion for Sign Language Translation",
+   "venue": "ECCV",
+   "year": 2026,
+   "arxiv": "2509.00030",
+   "visual_encoder": "Expert streams on MediaPipe-preprocessed 224x224 video: DINOv2-Base backbone on 16-frame segments with CTC heads for continuous sign recognition and fingerspelling plus a Gumbel-softmax segment router (Sign / Fingerspelling / Rest); a separate masked-ViT (50% masking) lipreading expert on face crops with phoneme CTC; experts pretrained (YouTube-ASL, ChicagoFSWild+, BOBSL), fine-tuned on the target set, then frozen",
+   "connector": "Other - discrete text interface: a 4-layer fusion transformer (router-gated manual streams + cross-attention to the lipreading stream with learned temporal alignment) is trained with CTC to emit pseudo-glosses; the CTC-decoded pseudo-gloss text is the LM input (the LM never sees visual features)",
+   "lm": "Flan-T5-XL (encoder-decoder); Flan-T5-Base and Flan-T5-Large variants also reported",
+   "lm_size": "3.0B (XL); 250M (Base), 780M (Large)",
+   "lm_adaptation": "Fine-tuned text-only on (pseudo-gloss -> English) pairs independently of the visual pipeline, then frozen during target-set fine-tuning (full vs parameter-efficient fine-tuning not stated)",
+   "training_signal": "Pseudo-glosses: ~2M sign-ordered pseudo-gloss sequences generated from subtitles by GPT-4o, phonemised targets for lipreading, ChicagoFSWild+ letter labels; CTC training of experts and fusion; LM trained with cross-entropy on text pairs; no manual glosses",
+   "datasets": [
+    "How2Sign",
+    "BOBSL"
+   ],
+   "bleu4": {
+    "How2Sign": 23.1,
+    "BOBSL": 7.0
+   },
+   "limitation": "(stated) Two-stage design: the LLM conditions only on intermediate pseudo-gloss text, so ambiguous fused glosses cause hallucinations (e.g., 'basement' for 'lower body'); lipreading models mouthings only, not non-speech mouth gestures."
+  },
+  {
+   "system": "SignDPO",
+   "title": "SignDPO: Multi-level Direct Preference Optimisation for Skeleton-based Gloss-free Sign Language Translation",
+   "venue": "arXiv",
+   "year": 2026,
+   "arxiv": "2604.18034",
+   "visual_encoder": "Skeleton only: 2D keypoints (21 per hand, 18 face, 9 upper body) encoded by part-specific ST-GCNs (spatial + temporal GCN per part); initialised from a pretrained SLT checkpoint (Sigma-style pretraining on CSL-News / YouTube-ASL) and trained",
+   "connector": "Linear/MLP projector into the LM input-embedding space: a pose projection layer to 768-d (type not detailed), prepended with a language prefix prompt and fed to mT5",
+   "lm": "mT5-base",
+   "lm_size": null,
+   "lm_adaptation": "Full fine-tuning of mT5 (policy), with a frozen copy of the initial model as the DPO reference",
+   "training_signal": "Gloss-free; pretraining following Sigma on CSL-News (CSL) / YouTube-ASL (ASL), then multi-level DPO: spatial and temporal non-preferred inputs (global + cross-attention-guided local perturbations), language-level non-preferred outputs from a fine-tuned GPT-4.1-nano perturbation model, plus an LM cross-entropy regulariser",
+   "datasets": [
+    "CSL-Daily",
+    "How2Sign",
+    "OpenASL"
+   ],
+   "bleu4": {
+    "CSL-Daily": 28.36,
+    "How2Sign": 15.58,
+    "OpenASL": 24.35
+   },
+   "limitation": "(evident) Post-training alignment that needs a large-scale-pretrained SLT model, a frozen reference copy and a separately fine-tuned GPT-4.1-nano negative generator; skeleton-only input; no limitations section."
+  },
+  {
+   "system": "ViPo-MLLM",
+   "title": "ViPo-MLLM: Visual-Pose Multimodal LLM for Gloss-Free Sign Language Translation",
+   "venue": "arXiv",
+   "year": 2026,
+   "arxiv": "2607.03657",
+   "visual_encoder": "Frozen USTM encoder (Swin-Transformer stages + temporal adapters with pretrained recognition weights from a continuous-SLR model; MS-TCN/BiLSTM/classifier heads discarded) for RGB, plus OpenPose intermediate (pre-heatmap) features, spatially average-pooled, for body/hand pose",
+   "connector": "Linear/MLP projector into the LM input-embedding space: per-stream linear projection + shared 2-layer TCN (IMTM), 4-layer cross-modal attention over the time-concatenated streams (CMTM), then an MLP to the LLM embedding size; concatenated with an instruction + 3 few-shot translation prompt embedding",
+   "lm": "mT0-XL (bigscience)",
+   "lm_size": null,
+   "lm_adaptation": "LoRA (rank 16)",
+   "training_signal": "Gloss-free SLT training (text only): 100 warm-up epochs of contrastive alignment between pooled visual-pose features and frozen-LLM embeddings of English translations of the targets ('pseudo-labels'), then 50 epochs contrastive + cross-entropy; instructive prompt with few-shot examples",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 27.1,
+    "CSL-Daily": 25.85
+   },
+   "limitation": "(evident) Relies on a frozen RGB encoder carrying pretrained continuous-recognition weights (the paper itself frames its main comparison against weakly supervised gloss-free methods); only PHOENIX-2014T and CSL-Daily."
+  },
+  {
+   "system": "SignAlignLM",
+   "title": "SignAlignLM: Integrating Multimodal Sign Language Processing into Large Language Models",
+   "venue": "Findings of ACL",
+   "year": 2025,
+   "arxiv": null,
+   "visual_encoder": "Video model (V2T): the CLIP-based image encoder of LLaVA-1.5-7B applied to frames sampled every 50 frames (one <image> per frame); text model (G2T): no visual encoder, the input is DGS gloss text",
+   "connector": "Linear/MLP projector into the LM input-embedding space for V2T: the LLaVA-1.5 multimodal ('mm') projector (its architecture is not described in the paper); G2T feeds gloss text directly",
+   "lm": "LLaMA3-8B Chat (text-based); LLaVA1.5-7B (multimodal); LLaMA3-70B 4-bit only prompted for G2T; randomly initialised GPT-2 baseline",
+   "lm_size": "8B (text model); 7B (video model)",
+   "lm_adaptation": "LoRA SFT via HF TRL (LLaMA3: r=8, alpha=32; LLaVA: r=128, alpha=256, mm-projector LR 2e-5); multitask variant mixes OpenOrca to curb forgetting; in-context prompting variants",
+   "training_signal": "Gloss-based: G2T fine-tuning on manual PHOENIX-2014T glosses -> German text (text only); V2T supervised fine-tuning on video-text pairs; multitask replay with OpenOrca; 0-shot / rule-based / notation / 1-shot prompts",
+   "datasets": [
+    "PHOENIX-2014T"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": null
+   },
+   "limitation": "(stated) Compute restricted the study to smaller LLMs and short context/generation lengths, and only PHOENIX-2014T (manual glosses) is used; the video LLaVA model lags far behind the gloss-text model (B-1 12.8 vs 27.1)."
+  },
+  {
+   "system": "SCOPE",
+   "title": "SCOPE: Sign Language Contextual Processing with Embedding from LLMs",
+   "venue": "AAAI",
+   "year": 2025,
+   "arxiv": "2409.01073",
+   "visual_encoder": "DWPose whole-body 2D keypoints (77 of 133; iris-length scale normalisation, group centralisation) -> motion feature extractor (2-layer MLP + temporal Conv1D) -> 2-layer embedding-alignment transformer -> 4-layer gloss-embedding transformer with a CTC head; trained",
+   "connector": "Other - gloss-text interface: top-3 beam-decoded gloss sequences plus preceding dialogue text are placed in a prompt for the LLM; separately, the motion encoder is aligned (L2) to frozen OpenAI text-embedding-ada-002 sentence embeddings and previous-sentence embeddings are fused in the gloss encoder",
+   "lm": "Qwen2",
+   "lm_size": null,
+   "lm_adaptation": "QLoRA fine-tuning",
+   "training_signal": "Gloss-supervised: CTC + MWER on gloss annotations; L2 embedding alignment to text-embedding-ada-002 sentence embeddings; LLM fine-tuned with cross-entropy on prompts holding the top-3 glosses and the dialogue context",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily",
+    "SCOPE"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 32.84,
+    "CSL-Daily": 32.08,
+    "SCOPE": 38.59
+   },
+   "limitation": "(stated) The SCOPE dataset's scenario coverage is incomplete, very long contexts add little, and signing-speed variation is not handled; (evident) a gloss-supervised cascade that relies on a closed embedding API."
+  },
+  {
+   "system": "LSLM (Large Sign Language Models)",
+   "title": "Large Sign Language Models: Toward 3D American Sign Language Translation",
+   "venue": "WACV",
+   "year": 2026,
+   "arxiv": "2511.08535",
+   "visual_encoder": "No RGB encoder: 3D SMPL-X motion from the SignAvatars ASL (How2Sign) subset, 52 joints -> 623-d HumanML3D-style per-frame features -> VQ-VAE motion tokenizer (codebook 1024), frozen after stage 1 (assumes accurate 3D skeleton extraction)",
+   "connector": "Discrete codebook / VQ tokens: quantised VQ-VAE motion embeddings mapped by a 2-layer MLP into the LLM input-embedding space and fused with prompt embeddings at a <Motion_Placeholder>",
+   "lm": "Llama-3.2-3B-Instruct (Qwen2.5-3B-Instruct ablation)",
+   "lm_size": "3B",
+   "lm_adaptation": "Full fine-tuning of the LLM backbone (LR 5e-7); adopted scheme = MLP-only alignment pretraining followed by LLM-only instruction fine-tuning",
+   "training_signal": "Gloss-free, text only: VQ-VAE reconstruction; gesture-text modality-alignment pretraining; instruction tuning with MotionGPT-derived ASL translation templates",
+   "datasets": [
+    "SignAvatars-ASL (How2Sign 3D, custom split)"
+   ],
+   "bleu4": {
+    "SignAvatars-ASL (How2Sign 3D, custom split)": 1.6
+   },
+   "limitation": "(evident) Very low absolute scores (BLEU-4 ~1.6, BLEU-1 14.2) on a custom 80/10/10 split of 3D How2Sign, compared only against a MotionGPT baseline; (stated) scarce, small 3D sign datasets."
+  },
+  {
+   "system": "SAGE",
+   "title": "SAGE: Segment-Aware Gloss-Free Encoding for Token-Efficient Sign Language Translation",
+   "venue": "ICCV Workshops",
+   "year": 2025,
+   "arxiv": "2507.09266",
+   "visual_encoder": "Frozen Hands-On sign-segmentation model (HaMeR hand + 3D body-pose inputs) tokenises video into sign segments; per-segment ResNet-34 frame features + Conv1D/BN/ReLU temporal encoder, average-pooled to one 1024-d token per segment; trained (contrastive pretraining, then end-to-end SLT fine-tuning)",
+   "connector": "Linear/MLP projector into the LM input-embedding space: Visual-to-Language Mapper (3 blocks of LayerNorm + linear + GeLU + dropout) maps segment tokens into mBART's token-embedding space; the mBART encoder consumes the mapped tokens",
+   "lm": "mBART-large-50 (encoder-decoder; vocabulary trimmed)",
+   "lm_size": null,
+   "lm_adaptation": "Full fine-tuning (entire model optimised end-to-end with the LM loss in stage 2)",
+   "training_signal": "Gloss-free; token-level cross-lingual contrastive (CLCL) pretraining that aligns segment tokens with POS-filtered pseudo-glosses (mBART input embeddings + contextual hidden states); then text-only cross-entropy translation",
+   "datasets": [
+    "PHOENIX-2014T"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 24.1
+   },
+   "limitation": "(evident) Evaluated only on PHOENIX-2014T; (stated) pseudo-glosses derived from spoken text can include unsigned words and miss signed ones, causing misalignments."
+  },
+  {
+   "system": "DiffSLT",
+   "title": "DiffSLT: Enhancing Diversity in Sign Language Translation via Diffusion Model",
+   "venue": "Pattern Recognition Letters",
+   "year": 2025,
+   "arxiv": "2411.17248",
+   "visual_encoder": "Frame feature extractor W (architecture not specified) + visual encoder V adapted from a 12-layer mBART encoder with LoRA, pretrained to predict the target text through a text decoder (cross-entropy), then frozen during diffusion training (637M params, 26M trainable in pretraining)",
+   "connector": "Other - conditional latent diffusion: a Guidance Fusion Module (frame + video features, or pseudo-gloss embeddings in DiffSLT-P; 3-layer FFN) conditions a 12-block denoising transformer via cross-attention; it denoises compressed text latents that a reconstruction network maps back into the frozen mBART embedding space for decoding; 5 DDIM samples (30 steps, CFG 1.5) re-ranked by MBR",
+   "lm": "mBART-Large-MMT (frozen encoder-decoder; the encoder embeds targets for the latent autoencoder, the decoder generates text)",
+   "lm_size": "611M (Table E.1)",
+   "lm_adaptation": "Frozen (the LLM encoder-decoder is never updated; compression/reconstruction nets, denoiser and GFM are trained)",
+   "training_signal": "DiffSLT: gloss-free (text-only cross-entropy pretraining of the visual extractor, autoencoder reconstruction, L1 x-prediction diffusion loss). DiffSLT-P: weakly gloss-free, adds pseudo-glosses predicted by an off-the-shelf CSLR model (CorrNet+)",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 25.94,
+    "CSL-Daily": 21.88
+   },
+   "limitation": "(evident) Inference needs several diffusion samples (5 candidates x 30 DDIM steps) plus MBR re-ranking (the paper notes that more timesteps lengthen inference); 1.71B total parameters."
+  },
+  {
+   "system": "RVLF",
+   "title": "RVLF: A Reinforcing Vision-Language Framework for Gloss-Free Sign Language Translation",
+   "venue": "CVPR Findings",
+   "year": 2026,
+   "arxiv": "2512.07273",
+   "visual_encoder": "MMPose 2D keypoints (77) -> CoSign GCN + 3-layer Transformer skeleton encoder, pretrained in stage 1 with contrastive + translation objectives; fused additively with DINOv2-base features of hand and face crops (linearly projected)",
+   "connector": "Linear/MLP projector into the LM input-embedding space: 2-layer MLP with GELU (512 -> 4096 -> 4096); the sign features are prepended to Qwen3's input embeddings with an instruction template",
+   "lm": "Qwen3-8B (decoder-only)",
+   "lm_size": "8B",
+   "lm_adaptation": "LoRA (SFT: r=16, alpha=32 on q/v projections; GRPO stage: new LoRA r=64, alpha=128 after merging the SFT LoRA)",
+   "training_signal": "Gloss-free; stage 1 visual-language pretraining (InfoNCE contrastive + translation loss with 3-layer mBART-derived text encoder/decoder); stage 2 instruction tuning (SFT); stage 3 RL with GRPO (8 sampled responses, reward = 0.5 BLEU-4 + 0.5 ROUGE-L)",
+   "datasets": [
+    "CSL-Daily",
+    "PHOENIX-2014T",
+    "How2Sign",
+    "OpenASL"
+   ],
+   "bleu4": {
+    "CSL-Daily": 26.71,
+    "PHOENIX-2014T": 27.86,
+    "How2Sign": 14.3,
+    "OpenASL": 22.84
+   },
+   "limitation": "(stated) Results are bounded by small, low-diversity benchmarks and LoRA-only LLM tuning due to compute; all inputs are truncated to 300 frames, which affects How2Sign and OpenASL."
+  },
+  {
+   "system": "SignThought (Think in Latent Thoughts)",
+   "title": "Think in Latent Thoughts: A New Paradigm for Gloss-Free Sign Language Translation",
+   "venue": "ACL (main)",
+   "year": 2026,
+   "arxiv": "2604.15301",
+   "visual_encoder": "Pre-extracted 1024-d features from an open-sourced pretrained Inception network (feature setting of Voskou et al. 2021; gloss-dependent supervision removed, extractor trained with a sentence-level contrastive objective) + 2-layer Conformer-style sign encoder (d=256)",
+   "connector": "Other - K=8 learnable latent-thought slots (Perceiver-like queries) refined by causal self-attention and Sinkhorn-routed cross-attention over soft segment tokens; a plan-then-ground dual-stream decoder cross-attends first to the thoughts, then to encoder features (no pretrained LM)",
+   "lm": "None (no pretrained LM): 2-layer autoregressive Transformer decoder (d=256) trained from scratch",
+   "lm_size": null,
+   "lm_adaptation": "Not applicable (all components trained end-to-end from scratch)",
+   "training_signal": "Gloss-free; sentence-level cross-entropy + monotonicity and contiguity regularisers on the thought-to-segment assignment",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily",
+    "How2Sign",
+    "OpenASL",
+    "LC-HKSLT"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 27.22,
+    "CSL-Daily": 23.92,
+    "How2Sign": 13.39,
+    "OpenASL": 19.55,
+    "LC-HKSLT": 21.15
+   },
+   "limitation": "(stated) The 'thinking' is latent: continuous states learned only from the translation loss, so the intermediate reasoning cannot be inspected, verified or controlled."
+  },
+  {
+   "system": "FEA-SLT",
+   "title": "FEA-SLT: A Gloss-Free End-to-End Framework for Facial-Expression-Aware Sign Language Translation",
+   "venue": "EMNLP (main)",
+   "year": 2026,
+   "arxiv": "2601.03549",
+   "visual_encoder": "All frozen: CLIP ViT-L/14 with S2 multi-scale (spatial), VideoMAE-L/16 on 16-frame windows with stride 8 (motion), and a FER2013-fine-tuned ViT-B/16 on RetinaFace face crops (facial expression); only lightweight heads, the fusion module and LoRA are trained",
+   "connector": "Linear/MLP projector into the LM input-embedding space after fusion: FiLM-style bidirectional facial<->manual modulation (FEAM, cross-attention aligned) + learnable modality embeddings, then 1D TCN + GELU MLP into the LLM embedding space, with an in-context prompt",
+   "lm": "Flan-T5-XL (PHOENIX-2014T); mT5-XL (CSL-Daily)",
+   "lm_size": "3.0B (Flan-T5-XL); 3.7B (mT5-XL)",
+   "lm_adaptation": "LoRA (r=16, alpha=32, dropout 0.1); 52.4M of 3.0B params trainable",
+   "training_signal": "Gloss-free, single stage: cross-entropy (label smoothing 0.1) + global bidirectional contrastive alignment with target-text embeddings (lambda=1); in-context multilingual prompt examples",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 26.38,
+    "CSL-Daily": 22.94
+   },
+   "limitation": "(stated) Models facial dynamics only (no mouthing, head movement or posture), FER-transferred features do not separate affective from grammatical facial markers, a single fixed seed is used, and only DGS/CSL are evaluated."
+  },
+  {
+   "system": "GFSLT-VLP (non-LLM reference)",
+   "title": "Gloss-free Sign Language Translation: Improving from Visual-Language Pretraining",
+   "venue": "ICCV",
+   "year": 2023,
+   "arxiv": "2307.14768",
+   "visual_encoder": "ResNet18 (ImageNet) + two Conv1D-BN-ReLU-MaxPool temporal blocks + linear + 3-layer Transformer encoder (hidden 1024); trained during VLP and end-to-end in SLT",
+   "connector": "Other - standard encoder-decoder Transformer cross-attention (no LLM); CLIP-style linear heads are used only for contrastive VLP",
+   "lm": "None (non-LLM): 3-layer Transformer text decoder (hidden 1024) pretrained by masked-sentence reconstruction during VLP; a 12-layer mBART-initialised text encoder serves only as the VLP text tower",
+   "lm_size": null,
+   "lm_adaptation": "Full training (decoder initialised from VLP, fine-tuned end-to-end)",
+   "training_signal": "Gloss-free; stage 1 VLP: CLIP-style contrastive video-sentence alignment + masked self-supervised text reconstruction (lambda=0.1); stage 2 text-only cross-entropy (label smoothing 0.2)",
+   "datasets": [
+    "PHOENIX-2014T",
+    "CSL-Daily"
+   ],
+   "bleu4": {
+    "PHOENIX-2014T": 21.44,
+    "CSL-Daily": 11.0
+   },
+   "limitation": "(stated) Gains are data-limited: deeper networks overfit the small SLT corpora and the authors call for pretraining on large-scale gloss-free SLT data; only PHOENIX-2014T and CSL-Daily."
+  }
+ ]
+}

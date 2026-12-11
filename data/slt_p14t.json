@@ -1,0 +1,1129 @@
+{
+ "rows": [
+  {
+   "method": "Sign2Text (NSLT)",
+   "variant": "S2T: AlexNet(ImageNet) frame CNN + GRU enc-dec, Bahdanau attention ('S2T' row of Table 6 = Bahdanau row of Table 5)",
+   "venue": "CVPR",
+   "year": 2018,
+   "arxiv": null,
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 31.8,
+    "b1": 31.87,
+    "b2": 19.11,
+    "b3": 13.16,
+    "b4": 9.94
+   },
+   "test": {
+    "rouge": 31.8,
+    "b1": 32.24,
+    "b2": 19.03,
+    "b3": 12.83,
+    "b4": 9.58
+   }
+  },
+  {
+   "method": "Sign2Gloss2Text (NSLT)",
+   "variant": "S2G2T: CNN-RNN-HMM recogniser -> predicted glosses -> GRU+Luong NMT trained on predicted glosses (Table 6)",
+   "venue": "CVPR",
+   "year": 2018,
+   "arxiv": null,
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 44.14,
+    "b1": 42.88,
+    "b2": 30.3,
+    "b3": 23.02,
+    "b4": 18.4
+   },
+   "test": {
+    "rouge": 43.8,
+    "b1": 43.29,
+    "b2": 30.39,
+    "b3": 22.82,
+    "b4": 18.13
+   }
+  },
+  {
+   "method": "TSPNet",
+   "variant": "TSPNet-Joint, segment widths {8,12,16} (Table 1)",
+   "venue": "NeurIPS",
+   "year": 2020,
+   "arxiv": "2010.05468",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 34.96,
+    "b1": 36.1,
+    "b2": 23.12,
+    "b3": 16.88,
+    "b4": 13.41
+   }
+  },
+  {
+   "method": "MCT (Multi-channel Transformer)",
+   "variant": "Hand+Mouth+Pose channels, with anchoring losses, 3x(256x512); 'Best' of 10 runs (selected on dev BLEU-4) (Table 3)",
+   "venue": "ECCV Workshops (ACVR)",
+   "year": 2020,
+   "arxiv": "2009.00299",
+   "input": "RGB+pose",
+   "gloss": "no",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 45.9,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 19.51
+   },
+   "test": {
+    "rouge": 43.57,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 18.51
+   }
+  },
+  {
+   "method": "Joint-SLRT (Sign Language Transformers)",
+   "variant": "Sign2(Gloss+Text), best translation model (lambda_R=10, lambda_T=1) (Table 1 'Our Best Trans.')",
+   "venue": "CVPR",
+   "year": 2020,
+   "arxiv": "2003.13830",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": 47.26,
+    "b2": 34.4,
+    "b3": 27.05,
+    "b4": 22.38
+   },
+   "test": {
+    "rouge": null,
+    "b1": 46.61,
+    "b2": 33.73,
+    "b3": 26.19,
+    "b4": 21.32
+   }
+  },
+  {
+   "method": "Joint-SLRT (Sign Language Transformers)",
+   "variant": "Sign2Text (lambda_R=0) (Table 1 'Our Sign2Text')",
+   "venue": "CVPR",
+   "year": 2020,
+   "arxiv": "2003.13830",
+   "input": "RGB",
+   "gloss": "only to pretrain the visual encoder",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": 45.54,
+    "b2": 32.6,
+    "b3": 25.3,
+    "b4": 20.69
+   },
+   "test": {
+    "rouge": null,
+    "b1": 45.34,
+    "b2": 32.31,
+    "b3": 24.83,
+    "b4": 20.17
+   }
+  },
+  {
+   "method": "Joint-SLRT (Sign Language Transformers)",
+   "variant": "Sign2Gloss2Text with Transformer G2T (Table 1 'Our Sign2Gloss2Text')",
+   "venue": "CVPR",
+   "year": 2020,
+   "arxiv": "2003.13830",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": 47.73,
+    "b2": 34.82,
+    "b3": 27.11,
+    "b4": 22.11
+   },
+   "test": {
+    "rouge": null,
+    "b1": 48.47,
+    "b2": 35.35,
+    "b3": 27.57,
+    "b4": 22.45
+   }
+  },
+  {
+   "method": "BN-TIN-Transf. (SignBT baseline)",
+   "variant": "S2T baseline: BN-TIN sign embedding + Transformer (Table 12 'BN-TIN-Transf. (baseline)')",
+   "venue": "CVPR",
+   "year": 2021,
+   "arxiv": "2105.12397",
+   "input": "RGB",
+   "gloss": "only to pretrain the visual encoder",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 46.87,
+    "b1": 46.9,
+    "b2": 33.98,
+    "b3": 26.49,
+    "b4": 21.78
+   },
+   "test": {
+    "rouge": 46.98,
+    "b1": 47.57,
+    "b2": 34.64,
+    "b3": 26.78,
+    "b4": 21.68
+   }
+  },
+  {
+   "method": "SignBT (BN-TIN-Transf.+SignBT)",
+   "variant": "S2T with sign back-translation (Table 12 'BN-TIN-Transf.+SignBT (ours)')",
+   "venue": "CVPR",
+   "year": 2021,
+   "arxiv": "2105.12397",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 50.29,
+    "b1": 51.11,
+    "b2": 37.9,
+    "b3": 29.8,
+    "b4": 24.45
+   },
+   "test": {
+    "rouge": 49.54,
+    "b1": 50.8,
+    "b2": 37.75,
+    "b3": 29.72,
+    "b4": 24.32
+   }
+  },
+  {
+   "method": "SimulSLT",
+   "variant": "Simultaneous wait-k, k=7, trained with gloss (group 1 of Table 1)",
+   "venue": "ACM MM",
+   "year": 2021,
+   "arxiv": "2112.04228",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 49.21,
+    "b1": 47.76,
+    "b2": 35.33,
+    "b3": 27.85,
+    "b4": 22.85
+   },
+   "test": {
+    "rouge": 49.23,
+    "b1": 48.23,
+    "b2": 35.59,
+    "b3": 28.04,
+    "b4": 23.14
+   }
+  },
+  {
+   "method": "SimulSLT",
+   "variant": "wait-k k=7, without gloss (group 3 of Table 1; EfficientNet ImageNet features)",
+   "venue": "ACM MM",
+   "year": 2021,
+   "arxiv": "2112.04228",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 36.04,
+    "b1": 36.01,
+    "b2": 22.6,
+    "b3": 16.05,
+    "b4": 12.39
+   },
+   "test": {
+    "rouge": 35.13,
+    "b1": 35.92,
+    "b2": 22.7,
+    "b3": 16.03,
+    "b4": 12.27
+   }
+  },
+  {
+   "method": "SimulSLT",
+   "variant": "wait-k k=7, additional data (group 2 of Table 1; hand-shape CNN features)",
+   "venue": "ACM MM",
+   "year": 2021,
+   "arxiv": "2112.04228",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 36.38,
+    "b1": 36.21,
+    "b2": 23.88,
+    "b3": 17.41,
+    "b4": 13.57
+   },
+   "test": {
+    "rouge": 35.88,
+    "b1": 37.01,
+    "b2": 24.7,
+    "b3": 17.98,
+    "b4": 14.1
+   }
+  },
+  {
+   "method": "PiSLTRc",
+   "variant": "Sign2(Gloss+Text), lambda_R=lambda_T=1 (Table X 'PiSLTRc (ours)')",
+   "venue": "IEEE TMM (vol. 24)",
+   "year": 2022,
+   "arxiv": "2107.12600",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 49.87,
+    "b1": 47.37,
+    "b2": 35.41,
+    "b3": 28.09,
+    "b4": 23.17
+   },
+   "test": {
+    "rouge": 49.72,
+    "b1": 48.5,
+    "b2": 35.97,
+    "b3": 28.37,
+    "b4": 23.4
+   }
+  },
+  {
+   "method": "PiSLTRc",
+   "variant": "PiSLTRc-T: Sign2Text, lambda_R=0 (Table IX)",
+   "venue": "IEEE TMM (vol. 24)",
+   "year": 2022,
+   "arxiv": "2107.12600",
+   "input": "RGB",
+   "gloss": "only to pretrain the visual encoder",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 47.89,
+    "b1": 46.51,
+    "b2": 33.78,
+    "b3": 26.78,
+    "b4": 21.48
+   },
+   "test": {
+    "rouge": 48.13,
+    "b1": 46.22,
+    "b2": 33.56,
+    "b3": 26.04,
+    "b4": 21.29
+   }
+  },
+  {
+   "method": "STMC-Transformer",
+   "variant": "S2G2T: STMC gloss predictions -> 2-layer Transformer; single model, mean of 10 runs (Table 9 'Transformer')",
+   "venue": "COLING",
+   "year": 2020,
+   "arxiv": "2004.00588",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 46.31,
+    "b1": 48.27,
+    "b2": 35.2,
+    "b3": 27.47,
+    "b4": 22.47
+   },
+   "test": {
+    "rouge": 46.77,
+    "b1": 48.73,
+    "b2": 36.53,
+    "b3": 29.03,
+    "b4": 24.0
+   }
+  },
+  {
+   "method": "STMC-Transformer",
+   "variant": "Ensemble of 8 Transformers (Table 9 'Transformer Ens.')",
+   "venue": "COLING",
+   "year": 2020,
+   "arxiv": "2004.00588",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 48.7,
+    "b1": 50.31,
+    "b2": 37.6,
+    "b3": 29.81,
+    "b4": 24.68
+   },
+   "test": {
+    "rouge": 48.78,
+    "b1": 50.63,
+    "b2": 38.36,
+    "b3": 30.58,
+    "b4": 25.4
+   }
+  },
+  {
+   "method": "MMTLB",
+   "variant": "Sign2Text (end-to-end), progressive pretraining + V-L mapper on gloss representations (Table 1 'Ours')",
+   "venue": "CVPR",
+   "year": 2022,
+   "arxiv": "2203.04287",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 53.1,
+    "b1": 53.95,
+    "b2": 41.12,
+    "b3": 33.14,
+    "b4": 27.61
+   },
+   "test": {
+    "rouge": 52.65,
+    "b1": 53.97,
+    "b2": 41.75,
+    "b3": 33.84,
+    "b4": 28.39
+   }
+  },
+  {
+   "method": "TwoStream-SLT",
+   "variant": "Sign2Text; three translation heads (video/keypoint/joint) fused by multi-source ensembling at inference (Table 2)",
+   "venue": "NeurIPS",
+   "year": 2022,
+   "arxiv": "2211.01367",
+   "input": "RGB+pose",
+   "gloss": "yes",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 54.08,
+    "b1": 54.32,
+    "b2": 41.99,
+    "b3": 34.15,
+    "b4": 28.66
+   },
+   "test": {
+    "rouge": 53.48,
+    "b1": 54.9,
+    "b2": 42.43,
+    "b3": 34.46,
+    "b4": 28.95
+   }
+  },
+  {
+   "method": "TwoStream-SLT",
+   "variant": "TwoStream-SLT-K* (appendix Table 6): 3-seed ensemble of translation nets attached to the keypoint head",
+   "venue": "NeurIPS",
+   "year": 2022,
+   "arxiv": "2211.01367",
+   "input": "RGB+pose",
+   "gloss": "yes",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 53.32,
+    "b1": 53.66,
+    "b2": 41.31,
+    "b3": 33.55,
+    "b4": 28.1
+   },
+   "test": {
+    "rouge": 53.19,
+    "b1": 54.22,
+    "b2": 41.72,
+    "b3": 33.82,
+    "b4": 28.42
+   }
+  },
+  {
+   "method": "ConSLT",
+   "variant": "Cascade Sign2Gloss2Text (STMC glosses, STMC-Transformer backbone) + token-level contrastive learning; mean of 10 runs (Tables 2, 4)",
+   "venue": "ICASSP",
+   "year": 2023,
+   "arxiv": "2204.04916",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": "detokenized BLEU via neccam/slt signjoey metrics.py (stated in paper)",
+   "dev": {
+    "rouge": 47.52,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 24.27
+   },
+   "test": {
+    "rouge": 47.65,
+    "b1": 51.57,
+    "b2": 38.81,
+    "b3": 30.91,
+    "b4": 25.48
+   }
+  },
+  {
+   "method": "ConSLT",
+   "variant": "End-to-end Sign2Text (SL-Transformer backbone, frozen pretrained feature extractor) (Table 2)",
+   "venue": "ICASSP",
+   "year": 2023,
+   "arxiv": "2204.04916",
+   "input": "RGB",
+   "gloss": "only to pretrain the visual encoder",
+   "decoder": "none",
+   "bleu_tool": "detokenized BLEU via neccam/slt signjoey metrics.py (stated in paper)",
+   "dev": {
+    "rouge": 47.74,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 21.11
+   },
+   "test": {
+    "rouge": 47.69,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 21.59
+   }
+  },
+  {
+   "method": "SignBERT+",
+   "variant": "Ours (+R): pose SignBERT+ fused with the RGB baseline of [36] (Zhou et al. 2021) via cascaded cross-attention (Table 15)",
+   "venue": "IEEE TPAMI",
+   "year": 2023,
+   "arxiv": "2305.04868",
+   "input": "RGB+pose",
+   "gloss": "only to pretrain the visual encoder",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 51.12,
+    "b1": 51.46,
+    "b2": 38.28,
+    "b3": 30.3,
+    "b4": 24.95
+   },
+   "test": {
+    "rouge": 50.63,
+    "b1": 52.01,
+    "b2": 39.19,
+    "b3": 31.06,
+    "b4": 25.7
+   }
+  },
+  {
+   "method": "SignBERT+",
+   "variant": "Ours (pose-only) (Table 15, pose-based block)",
+   "venue": "IEEE TPAMI",
+   "year": 2023,
+   "arxiv": "2305.04868",
+   "input": "pose",
+   "gloss": "no",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 45.53,
+    "b1": 44.45,
+    "b2": 31.88,
+    "b3": 24.59,
+    "b4": 19.86
+   },
+   "test": {
+    "rouge": 44.89,
+    "b1": 44.35,
+    "b2": 32.09,
+    "b3": 24.92,
+    "b4": 20.41
+   }
+  },
+  {
+   "method": "XmDA",
+   "variant": "Sign Language Transformers + XmDA (cross-modality mix-up + cross-modality KD, 4 gloss-to-text teachers) (Table 1)",
+   "venue": "Findings of EMNLP",
+   "year": 2023,
+   "arxiv": "2305.11096",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": "tokenized BLEU-4 (implementation not named)",
+   "dev": {
+    "rouge": 52.42,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 25.86
+   },
+   "test": {
+    "rouge": 49.87,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 25.36
+   }
+  },
+  {
+   "method": "IP-SLT",
+   "variant": "IP-SLT on STMC visual features, K=3 iterative refinement, shared weights (Table 1)",
+   "venue": "ICCV",
+   "year": 2023,
+   "arxiv": "2308.12191",
+   "input": "RGB",
+   "gloss": "only to pretrain the visual encoder",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 54.43,
+    "b1": 54.1,
+    "b2": 41.56,
+    "b3": 33.66,
+    "b4": 28.22
+   },
+   "test": {
+    "rouge": 53.72,
+    "b1": 54.25,
+    "b2": 41.51,
+    "b3": 33.45,
+    "b4": 27.97
+   }
+  },
+  {
+   "method": "GFSLT-VLP",
+   "variant": "GFSLT with Visual-Language Pretraining (CLIP-style + masked self-supervised) (Table 1)",
+   "venue": "ICCV",
+   "year": 2023,
+   "arxiv": "2307.14768",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "none (3-layer Transformer decoder pre-trained in the VLP stage; see notes)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 43.72,
+    "b1": 44.08,
+    "b2": 33.56,
+    "b3": 26.74,
+    "b4": 22.12
+   },
+   "test": {
+    "rouge": 42.49,
+    "b1": 43.71,
+    "b2": 33.18,
+    "b3": 26.11,
+    "b4": 21.44
+   }
+  },
+  {
+   "method": "Skeletor",
+   "variant": "Pose-to-text Transformer on Skeletor-refined 3D skeletons (Table 5)",
+   "venue": "CVPR Workshops (ChaLearn)",
+   "year": 2021,
+   "arxiv": "2104.11712",
+   "input": "pose",
+   "gloss": "no",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 32.66,
+    "b1": 31.97,
+    "b2": 19.53,
+    "b3": 14.01,
+    "b4": 10.91
+   },
+   "test": {
+    "rouge": 31.8,
+    "b1": 31.86,
+    "b2": 19.11,
+    "b3": 13.49,
+    "b4": 10.35
+   }
+  },
+  {
+   "method": "MSKA-SLT",
+   "variant": "Multi-stream keypoint attention (left hand, right hand, body, fuse), mBART translator (Table 2 'Ours')",
+   "venue": "Pattern Recognition (vol. 165, 111602)",
+   "year": 2025,
+   "arxiv": "2405.05672",
+   "input": "pose",
+   "gloss": "yes",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 52.67,
+    "b1": 54.09,
+    "b2": 41.29,
+    "b3": 33.24,
+    "b4": 27.63
+   },
+   "test": {
+    "rouge": 53.54,
+    "b1": 54.79,
+    "b2": 42.42,
+    "b3": 34.49,
+    "b4": 29.03
+   }
+  },
+  {
+   "method": "SLTUNET",
+   "variant": "End-to-end Sign2Text, final system 15 (Table 4)",
+   "venue": "ICLR",
+   "year": 2023,
+   "arxiv": "2305.01778",
+   "input": "RGB",
+   "gloss": "yes",
+   "decoder": "none",
+   "bleu_tool": "tokenized BLEU via neccam/slt signjoey metrics.py for B@1-4; also SacreBLEU (BLEU+c.mixed+#refs.1+s.exp+tok.13a+v.1.4.2)",
+   "dev": {
+    "rouge": 52.23,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 27.87
+   },
+   "test": {
+    "rouge": 52.11,
+    "b1": 52.92,
+    "b2": 41.76,
+    "b3": 33.99,
+    "b4": 28.47
+   }
+  },
+  {
+   "method": "CV-SLT",
+   "variant": "CVAE-based cross-modal alignment on MMTLB backbone (Table 1/2)",
+   "venue": "AAAI",
+   "year": 2024,
+   "arxiv": "2312.15645",
+   "input": "RGB",
+   "gloss": "only to pretrain the visual encoder",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 54.43,
+    "b1": 55.09,
+    "b2": 42.6,
+    "b3": 34.63,
+    "b4": 29.1
+   },
+   "test": {
+    "rouge": 54.33,
+    "b1": 54.88,
+    "b2": 42.68,
+    "b3": 34.79,
+    "b4": 29.27
+   }
+  },
+  {
+   "method": "GASLT",
+   "variant": "Gloss attention + sentence-similarity knowledge transfer (Table 3)",
+   "venue": "CVPR",
+   "year": 2023,
+   "arxiv": "2307.07361",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "none",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 39.86,
+    "b1": 39.07,
+    "b2": 26.74,
+    "b3": 21.86,
+    "b4": 15.74
+   }
+  },
+  {
+   "method": "Sign2GPT",
+   "variant": "Sign2GPT (w/ PGP): pseudo-gloss pretraining, XGLM-1.7B decoder with adapters/LoRA (Table 2)",
+   "venue": "ICLR",
+   "year": 2024,
+   "arxiv": "2405.04164",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "XGLM-1.7B",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 23.2
+   },
+   "test": {
+    "rouge": 48.9,
+    "b1": 49.54,
+    "b2": 35.96,
+    "b3": 28.83,
+    "b4": 22.52
+   }
+  },
+  {
+   "method": "FLa-LLM",
+   "variant": "Factorized learning: visual encoder pre-trained with light Transformer, then frozen + mBART fine-tuning (Table 1)",
+   "venue": "LREC-COLING",
+   "year": 2024,
+   "arxiv": "2403.12556",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 45.27,
+    "b1": 46.29,
+    "b2": 35.33,
+    "b3": 28.03,
+    "b4": 23.09
+   }
+  },
+  {
+   "method": "SignLLM (Gong et al.)",
+   "variant": "VQ-Sign + codebook reconstruction/alignment, frozen LLaMA-7B (Table 1 'Ours')",
+   "venue": "CVPR",
+   "year": 2024,
+   "arxiv": "2404.00925",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "LLaMA-7B",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 47.23,
+    "b1": 46.88,
+    "b2": 36.59,
+    "b3": 29.91,
+    "b4": 25.25
+   },
+   "test": {
+    "rouge": 44.49,
+    "b1": 45.21,
+    "b2": 34.78,
+    "b3": 28.05,
+    "b4": 23.4
+   }
+  },
+  {
+   "method": "SignCL",
+   "variant": "GFSLT-VLP + SignCL in both pretraining and finetuning ('Two State', Table 2)",
+   "venue": "NeurIPS",
+   "year": 2024,
+   "arxiv": "2405.14312",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "none (GFSLT-VLP network: 3-layer Transformer decoder pre-trained in the VLP stage)",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 49.04,
+    "b1": 49.76,
+    "b2": 36.85,
+    "b3": 29.97,
+    "b4": 22.74
+   }
+  },
+  {
+   "method": "VAP",
+   "variant": "Visual Alignment Pre-training, 3-stage (greedy visual-text token alignment -> pseudo-gloss2text -> end-to-end) (Table 1)",
+   "venue": "ECCV",
+   "year": 2024,
+   "arxiv": null,
+   "input": "pose",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 51.47,
+    "b1": 52.78,
+    "b2": null,
+    "b3": null,
+    "b4": 26.62
+   },
+   "test": {
+    "rouge": 51.28,
+    "b1": 53.07,
+    "b2": null,
+    "b3": null,
+    "b4": 26.16
+   }
+  },
+  {
+   "method": "C2RL",
+   "variant": "Content + context representation learning pretraining, then mBART fine-tuning (Table II)",
+   "venue": "IEEE TCSVT (vol. 35)",
+   "year": 2025,
+   "arxiv": "2408.09949",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 50.96,
+    "b1": 52.81,
+    "b2": 40.2,
+    "b3": 32.2,
+    "b4": 26.75
+   }
+  },
+  {
+   "method": "SpaMo",
+   "variant": "Spatial (CLIP ViT-L/14) + motion (VideoMAE-L/16) features with VT-Align, Flan-T5-XL + LoRA (Table 1)",
+   "venue": "NAACL",
+   "year": 2025,
+   "arxiv": "2408.10593",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "Flan-T5-XL (3B)",
+   "bleu_tool": "sacreBLEU (nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.2.1)",
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 46.57,
+    "b1": 49.8,
+    "b2": 37.32,
+    "b3": 29.5,
+    "b4": 24.32
+   }
+  },
+  {
+   "method": "MMSLT",
+   "variant": "MLLM (LLaVA-OneVision-7B) sign-description pretraining + mBART decoder (Table 1)",
+   "venue": "ICCV",
+   "year": 2025,
+   "arxiv": "2411.16789",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "mBART",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 48.58,
+    "b1": 48.73,
+    "b2": 37.78,
+    "b3": 30.51,
+    "b4": 25.47
+   },
+   "test": {
+    "rouge": 47.97,
+    "b1": 48.92,
+    "b2": 38.12,
+    "b3": 30.79,
+    "b4": 25.73
+   }
+  },
+  {
+   "method": "LLaVA-SLT",
+   "variant": "Visual language tuning with LLaMA-3.1-8B-Instruct, mBART text encoder as visual supervisor, no linguistic continued pretraining (Table 4)",
+   "venue": "arXiv preprint (no peer-reviewed venue found)",
+   "year": 2024,
+   "arxiv": "2412.16524",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "LLaMA-3.1-8B-Instruct",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 50.44,
+    "b1": 51.2,
+    "b2": 37.51,
+    "b3": 29.39,
+    "b4": 23.43
+   }
+  },
+  {
+   "method": "PGG-SLT",
+   "variant": "Pseudo-gloss generation (LLM-drafted, reordered glosses + CTC), Gemma-2-2B translator (Table 4)",
+   "venue": "NeurIPS",
+   "year": 2025,
+   "arxiv": "2505.15438",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "Gemma-2-2B-it",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 52.85,
+    "b1": 53.84,
+    "b2": 41.08,
+    "b3": 32.82,
+    "b4": 27.53
+   },
+   "test": {
+    "rouge": 52.56,
+    "b1": 54.02,
+    "b2": 41.23,
+    "b3": 32.89,
+    "b4": 27.32
+   }
+  },
+  {
+   "method": "BeyondGloss",
+   "variant": "Hand-centric video-LLM descriptions + alignment pretraining, DINOv2 (LoRA) + mBART-large-cc25 (LoRA) (Table 1)",
+   "venue": "BMVC",
+   "year": 2025,
+   "arxiv": "2507.23575",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "mBART-large-cc25",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 52.89,
+    "b1": 52.38,
+    "b2": 38.57,
+    "b3": 30.74,
+    "b4": 25.49
+   }
+  },
+  {
+   "method": "FEA-SLT",
+   "variant": "Facial-expression-aware fusion on SpaMo-style CLIP+VideoMAE features, Flan-T5-XL + LoRA (Table 1)",
+   "venue": "EMNLP",
+   "year": 2026,
+   "arxiv": "2601.03549",
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "Flan-T5-XL (3B)",
+   "bleu_tool": "sacreBLEU (13a tokenizer for German); ROUGE-L via rouge_score",
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null
+   },
+   "test": {
+    "rouge": 48.63,
+    "b1": 52.59,
+    "b2": 39.72,
+    "b3": 31.67,
+    "b4": 26.38
+   }
+  },
+  {
+   "method": "SignDINO",
+   "variant": "Sign-aware DINO self-distillation pretraining of a DINOv3-Base (LoRA) SL tokenizer on PHOENIX-2014T training videos (teacher: global frame; student: masked face/hand views), then mBART translation fine-tuning (Table 6)",
+   "venue": "CVPR",
+   "year": 2026,
+   "arxiv": null,
+   "input": "RGB",
+   "gloss": "no",
+   "decoder": "mBART",
+   "bleu_tool": null,
+   "dev": {
+    "rouge": 53.61,
+    "b1": 53.49,
+    "b2": 38.4,
+    "b3": 33.01,
+    "b4": 27.17
+   },
+   "test": {
+    "rouge": 53.79,
+    "b1": 54.15,
+    "b2": 38.4,
+    "b3": 33.44,
+    "b4": 27.17
+   }
+  },
+  {
+   "method": "Online SLT (Zuo, Wei & Mak)",
+   "variant": "online CSLR model (sliding window 16) + gloss-to-text network trained with the wait-k policy (k = 2): simultaneous SLT (Table 2 'Ours')",
+   "venue": "EMNLP",
+   "year": 2024,
+   "arxiv": "2401.05336",
+   "input": "RGB+pose",
+   "gloss": "yes",
+   "decoder": "mBART (architecture; initialisation not stated)",
+   "bleu_tool": "SacreBLEU v1.4.2 (stated)",
+   "dev": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 23.75
+   },
+   "test": {
+    "rouge": null,
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 23.69
+   }
+  }
+ ]
+}

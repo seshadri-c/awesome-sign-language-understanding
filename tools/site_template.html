@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awesome Sign Language Understanding</title>
+<meta name="description" content="Searchable, verified list of sign language recognition, translation and production papers, datasets, benchmarks and tools.">
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--mut:#6b6b70;--line:#e4e4e8;--acc:#3b5bdb;--card:#f7f7f9}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececee;--mut:#9a9aa2;--line:#2c2c30;--acc:#8ea2ff;--card:#1d1d20}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header,main{max-width:1000px;margin:auto;padding:0 20px}header{padding-top:48px}
+h1{font-size:2rem;margin:0 0 .3rem}.sub{color:var(--mut);margin:0 0 1.2rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:1.2rem 0}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);font:inherit;padding:8px 12px;cursor:pointer}
+nav button.on{color:var(--fg);border-color:var(--acc)}
+input[type=search],select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+input[type=search]{width:100%;max-width:420px}.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.p{padding:12px 0;border-bottom:1px solid var(--line)}.p b{font-weight:600}.m{color:var(--mut);font-size:.9rem}
+.tag{display:inline-block;font-size:.75rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{cursor:pointer;white-space:nowrap}.wrap{overflow-x:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.card h3{font-size:.95rem;margin:0 0 6px}
+.card td,.card th{padding:3px 4px;font-size:.85rem}footer{max-width:1000px;margin:40px auto;padding:20px;color:var(--mut);font-size:.88rem;border-top:1px solid var(--line)}
+</style></head><body>
+<header><h1>Awesome Sign Language Understanding</h1>
+<p class="sub">Verified papers, datasets, benchmark numbers and tools for sign language recognition, translation and production. Last updated 11 December 2026.</p></header>
+<main>
+<nav id="nav"></nav><div id="view"></div></main>
+<footer>Every arXiv link was checked against the arXiv page title. Benchmark numbers are as reported in the cited papers; protocols differ between rows. Source and full markdown lists on GitHub.</footer>
+<script>
+const DATA=/*DATA*/;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tabs={papers:"Papers",boards:"Leaderboards",datasets:"Datasets"};let cur="papers";
+function nav(){$("#nav").innerHTML=Object.entries(tabs).map(([k,v])=>`<button class="${k==cur?"on":""}" onclick="cur='${k}';nav();render()">${v}</button>`).join("")}
+function render(){({papers,boards,datasets})[cur]()}
+function papers(){const P=DATA.papers,secs=[...new Set(P.map(p=>p.s))],kinds=[...new Set(P.map(p=>p.k))];
+$("#view").innerHTML=`<div class="bar"><input type="search" id="q" placeholder="Search ${P.length} papers by title, author, topic…"><select id="k"><option value="">All areas</option>${kinds.map(k=>`<option>${esc(k)}</option>`).join("")}</select><select id="s"><option value="">All topics</option>${secs.map(k=>`<option>${esc(k)}</option>`).join("")}</select></div><div id="list"></div>`;
+const f=()=>{const q=$("#q").value.toLowerCase(),k=$("#k").value,s=$("#s").value;const r=P.filter(p=>(!k||p.k==k)&&(!s||p.s==s)&&(p.t+p.a+p.d+p.s).toLowerCase().includes(q));
+$("#list").innerHTML=`<p class="m">${r.length} papers</p>`+r.map(p=>`<div class="p"><b><a href="${esc(p.u)}">${esc(p.t)}</a></b><br><span class="m">${esc(p.a)}</span><br>${esc(p.d)}<br><span class="tag">${esc(p.k)}</span><span class="tag">${esc(p.s)}</span>${p.c?`<a href="${esc(p.c)}">code</a>`:""}</div>`).join("")};
+["q","k","s"].forEach(i=>$("#"+i).oninput=f);f()}
+function boards(){$("#view").innerHTML=`<p class="m">Top 10 per benchmark. Full tables with every method, venue and input type are in the repository.</p><div class="cards">`+Object.entries(DATA.boards).map(([n,rows])=>`<div class="card"><h3>${esc(n)}</h3><table>${rows.slice(0,10).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}<br><span class="m">${esc(r[1])}</span></td><td><b>${r[2].toFixed(1)}</b></td></tr>`).join("")}</table></div>`).join("")+`</div>`}
+let sk="year",sd=1;
+function datasets(){const D=[...DATA.datasets];$("#view").innerHTML=`<div class="bar"><input type="search" id="q" placeholder="Filter ${D.length} datasets (name, language, task…)"></div><div class="wrap"><table><thead><tr>${[["name","Dataset"],["year","Year"],["lang","Language"],["region","Region"],["task","Task"],["size","Size"],["signers","Signers"],["split","Split"]].map(([k,n])=>`<th onclick="sk='${k}';sd=sk==='${k}'?-sd:1;datasets()">${n}</th>`).join("")}</tr></thead><tbody id="tb"></tbody></table></div>`;
+const f=()=>{const q=$("#q").value.toLowerCase();const r=D.filter(d=>JSON.stringify(d).toLowerCase().includes(q)).sort((a,b)=>(a[sk]>b[sk]?1:-1)*sd);
+$("#tb").innerHTML=r.map(d=>`<tr><td>${d.url?`<a href="${esc(d.url)}">${esc(d.name)}</a>`:esc(d.name)}</td><td>${d.year}</td><td>${esc(d.lang)}</td><td>${esc(d.region)}</td><td>${esc(d.task)}</td><td>${esc(d.size)}</td><td>${d.signers||"n.r."}</td><td>${esc(d.split)}</td></tr>`).join("")};$("#q").oninput=f;f()}
+nav();render();
+</script></body></html>
